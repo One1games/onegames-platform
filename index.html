@@ -41,10 +41,10 @@
 <section class="section"><h2 class="section-title">Published Games</h2><div class="game-grid" id="game-grid"><div class="loading">Loading games...</div></div></section>
 <footer><p>ONE GAMES - BREAK OUT OF YOUR IMAGINATION</p></footer>
 <script>
-const supabase = window.supabase.createClient('https://coyzukmbqfcsehqqbqyh.supabase.co', 'sb_publishable_4VK-_NW-WwunhNJVsUVF4w_4BF77gFo');
+const sb = window.supabase.createClient('https://coyzukmbqfcsehqqbqyh.supabase.co', 'sb_publishable_4VK-_NW-WwunhNJVsUVF4w_4BF77gFo');
 async function loadGames() {
   const grid = document.getElementById('game-grid');
-  const { data, error } = await supabase.from('games').select('*').eq('status','published').order('created_at', {ascending:false});
+  const { data, error } = await sb.from('games').select('*').eq('status','published').order('created_at', {ascending:false});
   if (error) { grid.innerHTML = '<div class="empty">Error: ' + error.message + '</div>'; return; }
   if (!data || data.length === 0) { grid.innerHTML = '<div class="empty">No published games yet.</div>'; return; }
   grid.innerHTML = '';
@@ -56,4 +56,5 @@ async function loadGames() {
   });
 }
 loadGames();
+setTimeout(function(){var g=document.getElementById('game-grid'); if(g && g.textContent.indexOf('Loading')>-1){g.innerHTML='<div class="empty">Could not load games. Check your connection and reload.</div>';}},10000);
 </script></body></html>

@@ -13,26 +13,30 @@
   .btn:hover{background:#ff6b7f}
   .msg{margin-bottom:1rem;padding:.5rem;border-radius:4px}
   .error{color:#ff6b7f;background:rgba(255,107,111,.1)}
-  .back{color:var(--accent);text-decoration:none;font-size:.85rem}
+  .success{color:#00e676;background:rgba(0,230,118,.1)}
+  .back{color:var(--accent);text-decoration:none;font-size:.85rem;display:block;margin-bottom:1rem}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head><body>
-<div class="card"><h2>Developer Registration</h2><div id="msg"></div><form id="regForm">
-<div class="group"><label>Username</label><input type="text" id="username" name="username" required></div>
+<div class="card"><h2>Developer Registration</h2><a href="/" class="back">&larr; Back to Home</a><div id="msg"></div><form id="regForm">
 <div class="group"><label>Email</label><input type="email" id="email" name="email" required></div>
-<button type="submit" class="btn">Create Account</button></form>
-<p style="margin-top:1rem"><a href="/" class="back">&larr; Back to Home</a></p></div>
+<div class="group"><label>Password</label><input type="password" id="password" name="password" required minlength="6"></div>
+<button type="submit" class="btn">Create Account</button></form><p>Already have an account? <a href="/onegames-platform/dev/login.html" style="color:var(--accent)">Login here</a></p></div>
 <script>
-const supabaseUrl = 'https://coyzukmbqfcsehqqbqyh.supabase.co';
-const supabaseKey = 'sb_publishable_4VK-_NW-WwunhNJVsUVF4w_4BF77gFo';
-const supabase = supabase.createClient(supabaseUrl, supabaseKey);
+const SUPABASE_URL = 'https://coyzukmbqfcsehqqbqyh.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_4VK-_NW-WwunhNJVsUVF4w_4BF77gFo';
+const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-document.getElementById('regForm').onsubmit=async(e)=>{
-e.preventDefault();const username=document.getElementById('username').value;const email=document.getElementById('email').value;
-const msg=document.getElementById('msg');
-try{const {data,error}=await supabase.from('developers').insert({username,email,is_active:true,games:[]});
-if(error){msg.className='msg error';msg.textContent=error.message;return}
-msg.className='msg success';msg.textContent='Account created! Redirecting...';
-setTimeout(()=>{window.location.href='/onegames-platform/dev/login.html'},1000)}catch(err){msg.className='msg error';msg.textContent=err.message}
-}
+document.getElementById('regForm').onsubmit = async(e) => {
+  e.preventDefault();
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+  const msg = document.getElementById('msg');
+  try {
+    const { data, error } = await supabase.auth.signUp({ email, password });
+    if (error) { msg.className = 'msg error'; msg.textContent = error.message; return; }
+    msg.className = 'msg success'; msg.textContent = 'Account created! Check your email to confirm, then login.';
+    setTimeout(() => { window.location.href = '/onegames-platform/dev/login.html'; }, 2000);
+  } catch (err) { msg.className = 'msg error'; msg.textContent = err.message; }
+};
 </script></body></html>

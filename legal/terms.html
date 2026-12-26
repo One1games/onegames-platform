@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src 'self' https://*.supabase.co wss://*.supabase.co; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-src 'self' blob:; object-src 'none'; base-uri 'self'">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ONE GAMES Terms of Service — plain-language terms for players and developers publishing single-file HTML games.">
+  <title>Terms of Service — ONE GAMES</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #1a1a2e;
+      --secondary: #16213e;
+      --accent: #e94560;
+      --light: #f0f0f0;
+      --muted: #a8adb8;
+      --border: #2c3552;
+    }
+    html { font-size: 16px; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--primary);
+      color: var(--light);
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: #ff6b7f; text-decoration: underline; }
+    header { background: var(--secondary); padding: 1rem 2rem; position: sticky; top: 0; z-index: 100; }
+    .header-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+    .logo { font-size: 1.5rem; font-weight: bold; letter-spacing: 1px; color: var(--light); }
+    .logo span { color: var(--accent); }
+    nav a { margin-left: 1.5rem; }
+    main { max-width: 800px; margin: 0 auto; padding: 2.5rem 1.5rem 3rem; }
+    h1 { font-size: 2rem; line-height: 1.25; margin-bottom: 0.5rem; }
+    h2 { font-size: 1.3rem; margin: 2rem 0 0.6rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border); }
+    h3 { font-size: 1.05rem; margin: 1.25rem 0 0.4rem; }
+    p { margin-bottom: 1rem; }
+    ul, ol { margin: 0 0 1rem 1.4rem; }
+    li { margin-bottom: 0.4rem; }
+    .subtitle { color: var(--muted); margin-bottom: 1.5rem; }
+    .notice {
+      background: var(--secondary);
+      border: 1px solid var(--accent);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .notice p { margin-bottom: 0; }
+    .card {
+      background: var(--secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .card p:last-child { margin-bottom: 0; }
+    footer { background: var(--secondary); padding: 1.5rem 2rem; text-align: center; color: var(--muted); font-size: 0.85rem; }
+    footer nav a { margin: 0 0.75rem; }
+    @media (max-width: 600px) {
+      header { padding: 1rem; }
+      main { padding: 1.75rem 1rem 2.5rem; }
+      h1 { font-size: 1.6rem; }
+      nav a { margin-left: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo">ONE <span>GAMES</span></div>
+      <nav aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/developer/register">Developer</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Terms of Service</h1>
+    <p class="subtitle">ONE GAMES &mdash; independent HTML game publishing<br>
+    Last updated: 26 December 2026 (draft)</p>
+
+    <div class="notice">
+      <p><strong>Please note:</strong> This document is provided for transparency and has not been legally reviewed.</p>
+    </div>
+
+    <p>Welcome to ONE GAMES. These Terms explain the rules for using this platform. By creating an account, uploading a game, or playing a game on ONE GAMES, you agree to these Terms. If you do not agree, please do not use the service.</p>
+    <p>ONE GAMES is an independent HTML game publishing platform. Developers upload single-file HTML games. Players play those games in their web browser.</p>
+
+    <h2>1. Accounts and Your Responsibility</h2>
+    <ul>
+      <li>You need an account to upload games as a developer. Playing a game in the browser may not require an account.</li>
+      <li>Accounts use email and password authentication, provided through Supabase. You must give a valid email address and keep it up to date.</li>
+      <li>You are responsible for your account, your password, and everything done while signed in to your account.</li>
+      <li>Do not share your password. Do not use someone else&rsquo;s account. Do not create an account to impersonate another person or organisation.</li>
+      <li>Tell the operator promptly at <a href="mailto:one1games@proton.me">one1games@proton.me</a> if you believe your account has been accessed without permission.</li>
+      <li>You must be old enough to enter into these Terms where you live, or have permission from a parent or guardian. See also the children&rsquo;s note in the <a href="privacy.html">Privacy Policy</a>.</li>
+    </ul>
+
+    <h2>2. Developer Responsibilities</h2>
+    <p>If you upload a game, you are responsible for it. In particular, you agree that:</p>
+    <ul>
+      <li>You created the game, or you have the legal right and permission to upload and publish it here.</li>
+      <li>The game, its title, description, and any other material you provide are accurate and do not mislead players.</li>
+      <li>The game works in a browser as a single HTML file, within the limits in Section 3.</li>
+      <li>You will not upload a game that damages, accesses, or interferes with the accounts, devices, or data of other users or with ONE GAMES itself.</li>
+      <li>You remain responsible for supporting your game and for responding to complaints about it. ONE GAMES is a host and publisher platform, not the author of your game.</li>
+    </ul>
+
+    <h2>3. Upload Limits and Requirements</h2>
+    <ul>
+      <li><strong>File type:</strong> one single <code>.html</code> file per game.</li>
+      <li><strong>Maximum size:</strong> 5 MB per file.</li>
+      <li>Files that are the wrong type or over the size limit may be rejected or removed.</li>
+      <li>Games are served and played in a browser sandbox. Sandbox behaviour is a technical feature of how the game is presented; it does not guarantee that any game is safe, error-free, or suitable for every player.</li>
+      <li>Uploading does not guarantee that a game will be published, featured, promoted, or kept online indefinitely. See Sections 7 and 8.</li>
+    </ul>
+
+    <h2>4. Your Content, Ownership, and Licence to ONE GAMES</h2>
+    <h3>4.1 You keep ownership</h3>
+    <p>You retain ownership of your games and your other content, including its intellectual property rights. Uploading a game to ONE GAMES does not transfer ownership to us.</p>
+    <h3>4.2 Licence you grant to ONE GAMES</h3>
+    <p>By uploading a game, you grant ONE GAMES a licence to host, store, copy, display, perform (in the browser), and distribute your game through this platform so that players can access and play it. This licence is only for operating ONE GAMES as described here.</p>
+    <ul>
+      <li>This licence ends for a game when you delete that game from your dashboard, subject to copies or logs that may remain for a time in processor systems (see the <a href="privacy.html">Privacy Policy</a>).</li>
+      <li>You confirm you have the right to grant this licence. You do not grant ONE GAMES ownership of your game.</li>
+      <li>ONE GAMES does not use your games, account data, or uploaded files to train AI models. See Section 10.</li>
+    </ul>
+
+    <h2>5. Copyright and Intellectual Property</h2>
+    <p>Do not upload content that infringes another person&rsquo;s copyright, trademark, or other intellectual property rights. This includes games, art, music, text, code, or assets you do not have the right to use.</p>
+    <h3>5.1 Takedown notices</h3>
+    <p>If you believe content on ONE GAMES infringes your rights, contact the operator at <a href="mailto:one1games@proton.me">one1games@proton.me</a>. Please include:</p>
+    <ul>
+      <li>Details of the work you claim is infringed;</li>
+      <li>The location of the material on ONE GAMES (for example, the game name or page);</li>
+      <li>Your contact details; and</li>
+      <li>A statement that you believe in good faith the use is not authorised.</li>
+    </ul>
+    <h3>5.2 What happens next</h3>
+    <p>We may remove or disable access to material that appears to infringe rights, and we may do so before a final decision is made. We may notify the developer who uploaded the material so they can respond. Repeated infringement may lead to suspension or termination of an account under Section 7.</p>
+    <p>Sending a false or misleading takedown notice may have legal consequences. When in doubt, seek independent legal advice.</p>
+
+    <h2>6. Prohibited Content and Behaviour</h2>
+    <p>You must not upload, publish, or use ONE GAMES for:</p>
+    <ul>
+      <li>Content that is illegal, or that helps someone break the law;</li>
+      <li>Malware, phishing pages, credential harvesting, or code designed to steal accounts, passwords, or personal data;</li>
+      <li>Content that tries to escape the browser sandbox, access other users&rsquo; data, or attack the platform or its providers;</li>
+      <li>Harassment, threats, hate content, or content that targets a person or group in a way that is abusive or discriminatory;</li>
+      <li>Sexual content involving minors, or any content that exploits children;</li>
+      <li>Spam, deceptive advertising, or games that misrepresent what they are in order to trick players;</li>
+      <li>Content you do not have the right to upload (see Sections 2 and 5); or</li>
+      <li>Attempts to bypass the file type or size limits, authentication, or other technical restrictions.</li>
+    </ul>
+    <p>This list is not exhaustive. The operator may treat other behaviour as prohibited if it harms users, the platform, or its service providers.</p>
+
+    <h2>7. Moderation, Suspension, and Termination</h2>
+    <ul>
+      <li>ONE GAMES may review games and accounts, and may remove content, suspend an account, or terminate an account at any time if these Terms are broken, if content appears to infringe rights, or if keeping the content or account online would harm users or the platform.</li>
+      <li>You may delete your own games at any time from your developer dashboard.</li>
+      <li>There is currently <strong>no self-serve account deletion</strong>. To request full deletion of your account and associated data, contact <a href="mailto:one1games@proton.me">one1games@proton.me</a>. See the <a href="privacy.html">Privacy Policy</a> for details.</li>
+      <li>Where practical, we aim to tell an affected developer why content was removed or an account suspended. Please contact the operator if you believe a decision was made in error.</li>
+      <li>Sections of these Terms that by their nature should continue after termination (such as ownership, licence for material already distributed where applicable, liability limits, and disputes) will continue.</li>
+    </ul>
+
+    <h2>8. Availability and &ldquo;As Is&rdquo;</h2>
+    <ul>
+      <li>ONE GAMES is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo;. We try to keep the platform running, but we do not promise that it will always be available, uninterrupted, error-free, or compatible with every browser or device.</li>
+      <li>Games are provided by their developers. We do not guarantee that any particular game will work, will remain available, or is suitable for you.</li>
+      <li>We may change, suspend, or remove games or features at any time, including for maintenance, security, abuse prevention, or because a provider changes its service.</li>
+      <li>Back up your own work. Keep your own copy of every game you upload. If a game file is deleted, removed, or lost, we may not be able to restore it.</li>
+    </ul>
+
+    <h2>9. Third-Party Services</h2>
+    <p>ONE GAMES depends on third-party services to operate. By using ONE GAMES, you understand that these providers process data and serve parts of the platform, described in plain terms below and in more detail in the <a href="privacy.html">Privacy Policy</a>:</p>
+    <ul>
+      <li><strong>GitHub Pages</strong> serves the static frontend (the web pages). GitHub processes request logs, including IP addresses, under its own policy.</li>
+      <li><strong>Supabase</strong> (region eu-central-1) provides authentication (email/password), the Postgres database (profiles and game metadata), and object storage for uploaded game files. Supabase processes account emails, password hashes (never plaintext passwords), session tokens, and IP / user-agent logs under its own policy.</li>
+    </ul>
+    <p>We do not currently route user traffic through Cloudflare; a Cloudflare account exists but its Worker is not routed and it does not currently serve ONE GAMES user traffic.</p>
+    <p>These providers are independent businesses. Their availability, policies, and prices are outside our control. We are not responsible for interruptions or actions of third-party providers, except where responsibility cannot lawfully be excluded.</p>
+
+    <h2>10. No Advertising Trackers, Analytics, or AI Training</h2>
+    <p>At the time of this draft:</p>
+    <ul>
+      <li>No advertising trackers are implemented on ONE GAMES.</li>
+      <li>No analytics service is currently implemented by ONE GAMES.</li>
+      <li>Your account data, uploaded games, and other user data are <strong>not</strong> used to train AI models.</li>
+    </ul>
+    <p>If this changes, the Privacy Policy and, where needed, these Terms will be updated first where practical.</p>
+
+    <h2>11. Limits of Liability</h2>
+    <p>To the fullest extent allowed by applicable law:</p>
+    <ul>
+      <li>ONE GAMES and the operator are not liable for indirect, incidental, special, or consequential losses, or for lost profits, lost data, or lost games, arising from use of the platform or from games uploaded by developers.</li>
+      <li>ONE GAMES is not liable for content uploaded by developers, or for decisions players make based on a game.</li>
+      <li>Nothing in these Terms excludes or limits liability where the law does not allow that exclusion, for example for fraud or for death or personal injury caused by negligence where applicable.</li>
+      <li>If a court finds any part of this section unenforceable, the remaining parts still apply, and the limit applies to the maximum extent the law allows.</li>
+    </ul>
+    <p>You agree to use ONE GAMES and every game at your own risk, and to keep your own backups as noted in Section 8.</p>
+
+    <h2>12. Changes to These Terms</h2>
+    <ul>
+      <li>These Terms may change from time to time, for example when features, providers, or the law change.</li>
+      <li>The current version will be posted on this page with its update date. The version in effect when you use the service is the version that applies to that use.</li>
+      <li>For a significant change, we aim to announce it on the platform where practical before it takes effect. Continuing to use ONE GAMES after a change means you accept the updated Terms.</li>
+      <li>If you do not agree with an updated version, stop using the service and delete your games. You may also contact the operator to request account deletion under Section 7.</li>
+    </ul>
+
+    <h2>13. Contact and Disputes</h2>
+    <div class="card">
+      <p><strong>Platform operator contact:</strong><br>
+      ONE GAMES<br>
+      <a href="mailto:one1games@proton.me">one1games@proton.me</a></p>
+    </div>
+    <p>If you have a question, complaint, copyright notice, or dispute about these Terms or about content on ONE GAMES, please email the operator first and include enough detail for us to understand and check the issue. We will try to resolve the matter fairly and promptly.</p>
+    <p>These Terms do not state a governing law or court, because this draft has not been legally reviewed (see the note at the top). Your statutory rights, where they apply, are not affected by anything in these Terms.</p>
+    <p>See also: <a href="privacy.html">Privacy Policy</a>.</p>
+  </main>
+
+  <footer>
+    <p>ONE GAMES</p>
+    <nav aria-label="Legal">
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="mailto:one1games@proton.me">Contact</a>
+    </nav>
+  </footer>
+</body>
+</html>

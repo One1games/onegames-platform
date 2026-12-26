@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src 'self' https://*.supabase.co wss://*.supabase.co; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-src 'self' blob:; object-src 'none'; base-uri 'self'">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ONE GAMES Privacy Policy — what data is collected, why, who processes it (Supabase and GitHub), and how to request deletion.">
+  <title>Privacy Policy — ONE GAMES</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #1a1a2e;
+      --secondary: #16213e;
+      --accent: #e94560;
+      --light: #f0f0f0;
+      --muted: #a8adb8;
+      --border: #2c3552;
+    }
+    html { font-size: 16px; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--primary);
+      color: var(--light);
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: #ff6b7f; text-decoration: underline; }
+    header { background: var(--secondary); padding: 1rem 2rem; position: sticky; top: 0; z-index: 100; }
+    .header-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+    .logo { font-size: 1.5rem; font-weight: bold; letter-spacing: 1px; color: var(--light); }
+    .logo span { color: var(--accent); }
+    nav a { margin-left: 1.5rem; }
+    main { max-width: 800px; margin: 0 auto; padding: 2.5rem 1.5rem 3rem; }
+    h1 { font-size: 2rem; line-height: 1.25; margin-bottom: 0.5rem; }
+    h2 { font-size: 1.3rem; margin: 2rem 0 0.6rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border); }
+    h3 { font-size: 1.05rem; margin: 1.25rem 0 0.4rem; }
+    p { margin-bottom: 1rem; }
+    ul, ol { margin: 0 0 1rem 1.4rem; }
+    li { margin-bottom: 0.4rem; }
+    .subtitle { color: var(--muted); margin-bottom: 1.5rem; }
+    .notice {
+      background: var(--secondary);
+      border: 1px solid var(--accent);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .notice p { margin-bottom: 0; }
+    .card {
+      background: var(--secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .card p:last-child { margin-bottom: 0; }
+    table { width: 100%; border-collapse: collapse; margin: 0 0 1.25rem; font-size: 0.95rem; }
+    th, td { border: 1px solid var(--border); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+    th { background: var(--secondary); }
+    td { background: rgba(22, 33, 62, 0.45); }
+    footer { background: var(--secondary); padding: 1.5rem 2rem; text-align: center; color: var(--muted); font-size: 0.85rem; }
+    footer nav a { margin: 0 0.75rem; }
+    @media (max-width: 600px) {
+      header { padding: 1rem; }
+      main { padding: 1.75rem 1rem 2.5rem; }
+      h1 { font-size: 1.6rem; }
+      nav a { margin-left: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo">ONE <span>GAMES</span></div>
+      <nav aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/developer/register">Developer</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="subtitle">ONE GAMES &mdash; independent HTML game publishing<br>
+    Last updated: 26 December 2026 (draft)</p>
+
+    <div class="notice">
+      <p><strong>Please note:</strong> This document is provided for transparency and has not been legally reviewed. It describes how ONE GAMES actually works today, in plain language.</p>
+    </div>
+
+    <p>This Privacy Policy explains what personal data ONE GAMES collects, why, who processes it, and what choices you have. ONE GAMES is an independent platform where developers upload single-file HTML games (maximum 5 MB) and players play them in a web browser.</p>
+
+    <div class="card">
+      <p><strong>In short:</strong></p>
+      <ul>
+        <li>We use Supabase for accounts, database, and game file storage, and GitHub Pages for the static web pages.</li>
+        <li>We do not currently use advertising trackers or analytics.</li>
+        <li>Your data is <strong>not</strong> used to train AI models.</li>
+        <li>You can delete your games yourself from the dashboard. Full account deletion is by contacting the operator &mdash; there is no self-serve account deletion yet.</li>
+      </ul>
+    </div>
+
+    <h2>1. Who Is Responsible for This Policy</h2>
+    <p>ONE GAMES is operated independently. Questions about privacy, or requests about your data, go to the platform operator at <a href="mailto:one1games@proton.me">one1games@proton.me</a>.</p>
+    <p>This policy covers data processed through the ONE GAMES website and developer dashboard. It does not cover games themselves: a game you run in your browser is a single HTML file uploaded by a developer, displayed in a browser sandbox. Do not enter personal data into a game unless you trust its developer.</p>
+
+    <h2>2. What Data We Collect</h2>
+
+    <h3>2.1 Account data (developers)</h3>
+    <ul>
+      <li><strong>Email address</strong> &mdash; used as your sign-in identifier.</li>
+      <li><strong>Password</strong> &mdash; handled by Supabase authentication. Supabase stores a password hash, never your plaintext password. ONE GAMES does not see or store your plaintext password.</li>
+      <li><strong>Profile data</strong> &mdash; basic profile information stored in the Supabase Postgres database alongside your account, as needed to run the dashboard.</li>
+    </ul>
+
+    <h3>2.2 Uploads and game data (developers)</h3>
+    <ul>
+      <li><strong>Uploaded game files</strong> &mdash; the single <code>.html</code> file you upload (maximum 5 MB), stored in Supabase object storage.</li>
+      <li><strong>Game metadata</strong> &mdash; information about your games stored in the Supabase Postgres database, such as the association between a game and your account and the details needed to list and serve it.</li>
+    </ul>
+
+    <h3>2.3 Authentication and session data</h3>
+    <ul>
+      <li><strong>Session token</strong> &mdash; when you sign in, Supabase issues a session token that your browser keeps so it knows you are signed in. See Section 5 for where it is stored.</li>
+      <li>Sign-in and sign-out actions are processed by Supabase authentication.</li>
+    </ul>
+
+    <h3>2.4 Technical and log data</h3>
+    <p>When you visit a page or play a game, your browser necessarily requests files from our providers. Those providers process technical data as part of serving the request:</p>
+    <ul>
+      <li><strong>GitHub Pages</strong> (which serves the static frontend) processes request logs, including your IP address, under GitHub&rsquo;s policy.</li>
+      <li><strong>Supabase</strong> processes IP address and user-agent (browser/device) logs relating to authentication, database, and storage requests, under Supabase&rsquo;s policy.</li>
+    </ul>
+    <p>ONE GAMES itself does not currently implement analytics or advertising tracking. That means we do not currently run our own analytics dashboards or ad trackers on your browsing. The provider logs above still exist because GitHub and Supabase process them to serve and secure the service, as described in Section 4.</p>
+
+    <h3>2.5 What we do not collect</h3>
+    <ul>
+      <li>We do not collect data through advertising trackers &mdash; none are currently implemented.</li>
+      <li>We do not currently implement analytics.</li>
+      <li>We do not use your data to train AI models.</li>
+    </ul>
+
+    <h2>3. Why We Use Data (Purposes)</h2>
+    <ul>
+      <li><strong>Accounts:</strong> to create your developer account, sign you in, and keep you signed in.</li>
+      <li><strong>Publishing:</strong> to store your uploaded game files and metadata, list your games, and serve them to players.</li>
+      <li><strong>Playing:</strong> to deliver the web pages and game files your browser requests, and to display games in the browser sandbox.</li>
+      <li><strong>Security and operation:</strong> to authenticate requests, prevent abuse of accounts and uploads, and keep the service running. Provider logs (IP, user-agent) are used by GitHub and Supabase for these purposes under their own policies.</li>
+      <li><strong>Contact:</strong> to respond to you if you email the operator about your account, a game, a takedown, or this policy.</li>
+    </ul>
+    <p>We do not use the data above for advertising profiling, and we do not use it to train AI models.</p>
+
+    <h2>4. Who Processes Data (Processors)</h2>
+    <p>ONE GAMES uses two service providers to run the platform. They process data only to provide their service to us, under their own policies and terms:</p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Provider</th>
+          <th scope="col">What they do for ONE GAMES</th>
+          <th scope="col">Data involved</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Supabase</strong><br>Region: eu-central-1</td>
+          <td>Authentication (email/password), Postgres database (profiles and game metadata), and object storage for uploaded game files.</td>
+          <td>Account emails, password hashes (never plaintext), session tokens, profile and game metadata, uploaded game files, and IP / user-agent logs.</td>
+        </tr>
+        <tr>
+          <td><strong>GitHub Pages</strong></td>
+          <td>Serves the static frontend (the web pages).</td>
+          <td>Request logs, including IP addresses, processed per GitHub&rsquo;s policy.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><strong>Cloudflare:</strong> a Cloudflare account exists, but it is <strong>not</strong> currently serving ONE GAMES user traffic &mdash; its Worker is unrouted. Cloudflare therefore does not currently process ONE GAMES user data as a hosting or proxy provider. If that changes in future, this policy will be updated to say so.</p>
+    <p>We share data with the providers above because that is how the service technically works. We do not use advertising trackers. Apart from the providers needed to run the service, and disclosures required by law, we do not share your personal data.</p>
+    <p>Provider policies:</p>
+    <ul>
+      <li>GitHub: <a href="https://docs.github.com/en/site-policy/privacy-statements/github-general-privacy-statement">github.com &mdash; GitHub General Privacy Statement</a></li>
+      <li>Supabase: <a href="https://supabase.com/privacy">supabase.com/privacy</a></li>
+    </ul>
+
+    <h2>5. Cookies and Local Storage</h2>
+    <ul>
+      <li><strong>No advertising or analytics cookies</strong> are currently implemented on ONE GAMES.</li>
+      <li><strong>Local storage for sign-in:</strong> when you sign in as a developer, the Supabase authentication session token is stored in your browser&rsquo;s <code>localStorage</code>. Your browser uses it to show you are signed in and to authorise dashboard requests. It stays on your device; signing out clears it.</li>
+      <li>You can clear site data for ONE GAMES in your browser settings at any time. Doing so will sign you out. It does not delete your account or your uploaded games &mdash; for that, see Section 7.</li>
+      <li>Players who only browse or play games without signing in do not need an account session. Pages and game files are still requested from GitHub Pages and Supabase storage, which involves the provider request logs described in Section 2.4.</li>
+    </ul>
+
+    <h2>6. How Long Data Is Kept</h2>
+    <ul>
+      <li><strong>Account, profile, and game metadata:</strong> kept in Supabase while your account exists and is needed to run the service.</li>
+      <li><strong>Uploaded game files:</strong> kept in Supabase object storage while the game is published. When you delete a game from your dashboard, it is removed from the platform&rsquo;s published storage, subject to any copies or logs retained by providers under their own policies.</li>
+      <li><strong>Technical logs:</strong> IP addresses, user-agent data, and request logs held by GitHub and Supabase are retained for the periods those providers set out in their own policies. ONE GAMES does not control those provider retention periods.</li>
+      <li><strong>Emails to the operator:</strong> kept only as long as needed to handle your request and related correspondence.</li>
+    </ul>
+
+    <h2>7. Deletion &mdash; Games and Accounts</h2>
+    <h3>Deleting your games</h3>
+    <p>You can delete your games at any time from your developer dashboard.</p>
+    <h3>Deleting your full account</h3>
+    <p><strong>There is currently no self-serve account deletion.</strong> To request deletion of your full account and the personal data associated with it, email <a href="mailto:one1games@proton.me">one1games@proton.me</a> from the email address on your account, or clearly identify your account. After checking your request, we will delete your account data from the systems we control (including Supabase authentication, database records, and stored game files). Data in provider logs may remain for the retention periods set by GitHub or Supabase under their policies, as described in Section 6.</p>
+    <p>Deleting your games yourself does not by itself delete your account. Deleting your account does not undo copies of a game&rsquo;s material that other people may already have downloaded while it was published.</p>
+
+    <h2>8. Your Rights and Choices</h2>
+    <p>Depending on where you live, the law may give you rights over your personal data, such as the right to access it, correct it, delete it, restrict or object to certain processing, or receive a copy of it. The exact rights depend on applicable law.</p>
+    <p>To exercise a right, or with any privacy question, contact the operator at <a href="mailto:one1games@proton.me">one1games@proton.me</a>. Please do not send your password by email &mdash; we will never ask for it.</p>
+    <p>Choices built into the service today:</p>
+    <ul>
+      <li>Delete any of your games from your dashboard at any time.</li>
+      <li>Sign out, which clears the Supabase session token from your browser&rsquo;s local storage.</li>
+      <li>Clear local storage / site data in your browser at any time.</li>
+    </ul>
+    <p>Full account deletion, as noted in Section 7, is by contacting the operator. There is no self-serve account deletion yet.</p>
+
+    <h2>9. Children</h2>
+    <p>ONE GAMES is not directed at children. It is not intended for children under 13, or under 16 where a higher minimum age applies. If you are below the applicable minimum age where you live, please do not create an account or upload games. If you believe a child has provided personal data through ONE GAMES, contact <a href="mailto:one1games@proton.me">one1games@proton.me</a> and we will look into deleting it.</p>
+
+    <h2>10. Security Notes</h2>
+    <ul>
+      <li>Passwords are handled by Supabase authentication and stored as hashes, never as plaintext.</li>
+      <li>Uploaded games are served and played in a browser sandbox (see the <a href="terms.html">Terms of Service</a>, Section 3). A sandbox does not guarantee a game is safe &mdash; only play games from developers you trust, and do not enter personal data into a game.</li>
+      <li>No online service can promise perfect security. If you suspect your account has been compromised, contact the operator promptly and change your password through the normal sign-in process.</li>
+    </ul>
+
+    <h2>11. What We Do Not Do</h2>
+    <div class="card">
+      <ul>
+        <li>We do not currently run advertising trackers on ONE GAMES.</li>
+        <li>We do not currently implement analytics on ONE GAMES. (Provider request logs at GitHub and Supabase still exist, as described in Sections 2.4 and 4.)</li>
+        <li>We do <strong>not</strong> use your account data, uploaded games, or other user data to train AI models.</li>
+        <li>Cloudflare does not currently serve ONE GAMES user traffic.</li>
+      </ul>
+    </div>
+
+    <h2>12. Changes to This Policy</h2>
+    <ul>
+      <li>This policy may change &mdash; for example if we add or change a provider, storage, cookies/local storage, or analytics, or if the law changes.</li>
+      <li>The current version will be posted on this page with its update date.</li>
+      <li>For a significant change, we aim to announce it on the platform where practical before it takes effect.</li>
+    </ul>
+
+    <h2>13. Contact</h2>
+    <div class="card">
+      <p><strong>Platform operator contact:</strong><br>
+      ONE GAMES<br>
+      <a href="mailto:one1games@proton.me">one1games@proton.me</a></p>
+    </div>
+    <p>Use this address for privacy questions, deletion requests, and rights requests under Section 8. See also the <a href="terms.html">Terms of Service</a>.</p>
+  </main>
+
+  <footer>
+    <p>ONE GAMES</p>
+    <nav aria-label="Legal">
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="mailto:one1games@proton.me">Contact</a>
+    </nav>
+  </footer>
+</body>
+</html>

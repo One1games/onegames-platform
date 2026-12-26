@@ -41,13 +41,13 @@
 <div id="game-list"><div class="loading">Loading your games...</div></div>
 <button class="btn" onclick="location.href='/onegames-platform/game/upload.html'">Upload New Game</button></div>
 <script>
-const supabase = window.supabase.createClient('https://coyzukmbqfcsehqqbqyh.supabase.co', 'sb_publishable_4VK-_NW-WwunhNJVsUVF4w_4BF77gFo');
+const sb = window.supabase.createClient('https://coyzukmbqfcsehqqbqyh.supabase.co', 'sb_publishable_4VK-_NW-WwunhNJVsUVF4w_4BF77gFo');
 let myGames = [];
 async function init() {
-  const { data: { user }, error } = await supabase.auth.getUser();
+  const { data: { user }, error } = await sb.auth.getUser();
   if (error || !user) { window.location.href = '/onegames-platform/dev/login.html'; return; }
   document.getElementById('user-email').textContent = user.email;
-  const { data, error: gerr } = await supabase.from('games').select('*').eq('developer_id', user.id).order('created_at', {ascending:false});
+  const { data, error: gerr } = await sb.from('games').select('*').eq('developer_id', user.id).order('created_at', {ascending:false});
   const list = document.getElementById('game-list');
   if (gerr) { list.innerHTML = '<div class="msg error">' + gerr.message + '</div>'; return; }
   myGames = data || [];
@@ -65,14 +65,14 @@ async function init() {
   });
 }
 async function setStatus(gameId, status) {
-  const { error } = await supabase.from('games').update({status: status}).eq('game_id', gameId);
+  const { error } = await sb.from('games').update({status: status}).eq('game_id', gameId);
   if (error) alert('Error: ' + error.message); else init();
 }
 async function delGame(gameId) {
   if (!confirm('Delete this game permanently?')) return;
   const g = myGames.find(function(x){return x.game_id === gameId;});
-  if (g) await supabase.storage.from('game-files').remove([g.storage_path]);
-  const { error } = await supabase.from('games').delete().eq('game_id', gameId);
+  if (g) await sb.storage.from('game-files').remove([g.storage_path]);
+  const { error } = await sb.from('games').delete().eq('game_id', gameId);
   if (error) alert('Error: ' + error.message); else init();
 }
 init();

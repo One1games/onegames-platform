@@ -25,7 +25,7 @@
 <script>
 const SUPABASE_URL = 'https://coyzukmbqfcsehqqbqyh.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_4VK-_NW-WwunhNJVsUVF4w_4BF77gFo';
-const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 document.getElementById('loginForm').onsubmit = async(e) => {
   e.preventDefault();
@@ -33,7 +33,7 @@ document.getElementById('loginForm').onsubmit = async(e) => {
   const password = document.getElementById('password').value;
   const msg = document.getElementById('msg');
   try {
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    const { data, error } = await sb.auth.signInWithPassword({ email, password });
     if (error) { msg.className = 'msg error'; msg.textContent = error.message; return; }
     msg.className = 'msg success'; msg.textContent = 'Logged in! Redirecting...';
     setTimeout(() => { window.location.href = '/onegames-platform/dev/dashboard.html'; }, 1000);

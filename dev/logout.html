@@ -16,9 +16,9 @@
 <script>
 const SUPABASE_URL = 'https://coyzukmbqfcsehqqbqyh.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_4VK-_NW-WwunhNJVsUVF4w_4BF77gFo';
-const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-supabase.auth.signOut().then(() => {
+sb.auth.signOut().then(() => {
   document.querySelector('h2').textContent = 'Logged out';
   document.querySelector('p').textContent = 'You have been logged out successfully.';
   document.querySelector('.card').innerHTML = '<h2 style="color:var(--accent)">Logged out</h2><p>You have been logged out successfully.</p><a href="/onegames-platform/" class="btn">Return to Home</a>';

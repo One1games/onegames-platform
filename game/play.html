@@ -40,19 +40,20 @@
 <div id="wrap"><iframe id="frame" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups-to-escape-sandbox allow-pointer-lock"></iframe></div>
 <div id="err" style="display:none"></div>
 <script>
-const supabase = window.supabase.createClient('https://coyzukmbqfcsehqqbqyh.supabase.co', 'sb_publishable_4VK-_NW-WwunhNJVsUVF4w_4BF77gFo');
+const sb = window.supabase.createClient('https://coyzukmbqfcsehqqbqyh.supabase.co', 'sb_publishable_4VK-_NW-WwunhNJVsUVF4w_4BF77gFo');
 async function load() {
   const id = new URLSearchParams(location.search).get('id');
-  const { data, error } = await supabase.from('games').select('*').eq('game_id', id).single();
+  const { data, error } = await sb.from('games').select('*').eq('game_id', id).single();
   const err = document.getElementById('err');
   if (error || !data) { document.getElementById('wrap').style.display='none'; err.style.display='block'; err.innerHTML = '<h2>Game not found</h2>'; return; }
-  const { data: { user } } = await supabase.auth.getUser();
+  const { data: { user } } = await sb.auth.getUser();
   const isOwner = user && user.id === data.developer_id;
   if (data.status !== 'published' && !isOwner) { document.getElementById('wrap').style.display='none'; err.style.display='block'; err.innerHTML = '<h2>Not published</h2><p>This game is not publicly available.</p>'; return; }
   document.getElementById('gtitle').textContent = data.title;
   document.title = 'ONE GAMES - ' + data.title;
   document.getElementById('frame').src = 'https://coyzukmbqfcsehqqbqyh.supabase.co/storage/v1/object/public/game-files/' + data.storage_path;
-  supabase.from('games').update({view_count: (data.view_count||0)+1}).eq('game_id', id).then(function(){});
+  sb.from('games').update({view_count: (data.view_count||0)+1}).eq('game_id', id).then(function(){});
 }
 load();
+setTimeout(function(){var t=document.getElementById('gtitle'); if(t && t.textContent==='Loading...'){var e=document.getElementById('err'); e.style.display='block'; e.innerHTML='<h2>Game failed to load</h2><p>Timed out waiting for the game. <a href="/onegames-platform/">Back to ONE GAMES</a></p>';}},10000);
 </script></body></html>

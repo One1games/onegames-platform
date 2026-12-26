@@ -1,53 +1,94 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ONE GAMES - Play</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src 'self' https://*.supabase.co wss://*.supabase.co; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-src 'self' blob:; object-src 'none'; base-uri 'self'">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  :root{--primary:#1a1a2e;--secondary:#16213e;--accent:#e94560;--light:#f0f0f0;--muted:#636e72}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#000;color:var(--light);min-height:100vh}
-  .topbar{height:52px;display:flex;align-items:center;padding:0 1rem;background:var(--secondary)}
-  .topbar a{color:var(--accent);text-decoration:none}
-  iframe{width:100%;height:calc(100vh - 52px);border:none;background:#000}
-  #err{padding:3rem;text-align:center;color:var(--muted)}
-  #err h2{color:var(--accent);margin-bottom:1rem}
-  .loading{padding:3rem;text-align:center;color:var(--accent)}
+  :root{--primary:#1a1a2e;--secondary:#16213e;--accent:#e94560;--light:#f0f0f0;--muted:#9aa3b2}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--primary);color:var(--light);min-height:100vh}
+  header{background:var(--secondary);padding:1rem 2rem}
+  .hc{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+  .logo{font-size:1.5rem;font-weight:bold} .nav a{margin-left:1.5rem;color:var(--light);text-decoration:none}
+  .wrap{max-width:440px;margin:2rem auto;padding:0 1rem}
+  .card{background:var(--secondary);padding:2rem;border-radius:10px}
+  h1,h2{color:var(--accent);margin-bottom:1rem} h3{margin:1rem 0 .5rem}
+  .group{margin-bottom:1rem} .group label{display:block;margin-bottom:.4rem;font-size:.9rem}
+  .group input[type=text],.group input[type=email],.group input[type=password],.group textarea{width:100%;padding:.7rem;background:var(--primary);border:1px solid #333;border-radius:6px;color:var(--light)}
+  .group textarea{min-height:90px}
+  .btn{display:inline-block;width:100%;padding:.75rem;background:var(--accent);color:#fff;border:none;border-radius:6px;font-weight:bold;cursor:pointer;text-align:center;text-decoration:none}
+  .btn:hover{background:#ff5470} .btn:disabled{opacity:.5;cursor:not-allowed}
+  .btn-secondary{background:transparent;border:1px solid var(--accent);color:var(--accent)}
+  .msg{margin-bottom:1rem;padding:.6rem;border-radius:6px;display:none}
+  .msg.error{display:block;color:#ff8fa0;background:rgba(255,84,112,.12)}
+  .msg.success{display:block;color:#7bf1a8;background:rgba(46,204,113,.12)}
+  .small{font-size:.85rem;color:var(--muted)} .center{text-align:center}
+  .row{display:flex;gap:.5rem;align-items:center} .row input{flex:1}
+  .eye{background:none;border:none;color:var(--muted);cursor:pointer;font-size:.85rem;padding:.3rem}
+  .strength{font-size:.8rem;color:var(--muted);margin-top:.3rem}
+  a{color:var(--accent)}
+  .game-grid{display:grid;gap:1.2rem} @media(min-width:640px){.game-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}}
+  .game-card{background:var(--secondary);border-radius:10px;padding:1rem;cursor:pointer}
+  .game-card h3{margin:0 0 .4rem} .game-card p{color:var(--muted);font-size:.9rem}
+  .game-item{background:var(--secondary);border-radius:8px;padding:1rem;margin-bottom:.8rem}
+  .badge{font-size:.7rem;padding:.15rem .5rem;border-radius:20px;text-transform:uppercase}
+  .badge.published{background:rgba(46,204,113,.2);color:#7bf1a8} .badge.draft{background:rgba(241,196,15,.2);color:#f1c40f}
+  .actions{margin-top:.6rem;display:flex;gap:.5rem;flex-wrap:wrap}
+  .actions .btn{width:auto;padding:.45rem .9rem}
+  .btn-danger{background:#c0392b}
+  section.hero{padding:2.5rem 1rem;text-align:center;background:var(--secondary)}
+  .section{max-width:1100px;margin:0 auto;padding:1.5rem 1rem}
+  footer{padding:1.5rem;text-align:center;color:var(--muted);font-size:.85rem}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
 <body>
-<div class="topbar"><a href="/onegames-platform/">&larr; ONE GAMES</a> <span id="gtitle" style="margin-left:1rem">Loading...</span></div>
-<div id="wrap"><div class="loading" id="loading">Loading game...</div>
-<iframe id="frame" sandbox="allow-scripts allow-forms allow-modals allow-pointer-lock allow-popups" style="display:none"></iframe></div>
-<div id="err" style="display:none"></div>
+<div class="topbar" style="height:52px;display:flex;align-items:center;padding:0 1rem;background:var(--secondary)"><a href="/onegames-platform/" style="color:var(--accent);text-decoration:none">&larr; ONE GAMES</a><span id="gtitle" style="margin-left:1rem">Loading...</span></div>
+<div id="wrap"><div class="loading" id="loading" style="padding:3rem;text-align:center;color:var(--accent)">Loading game...</div>
+<iframe id="frame" sandbox="allow-scripts allow-modals allow-pointer-lock" style="display:none;width:100%;height:calc(100vh - 52px);border:none;background:#000"></iframe></div>
+<div id="err" style="display:none;padding:3rem;text-align:center"></div>
 <script>
-const sb = window.supabase.createClient('https://coyzukmbqfcsehqqbqyh.supabase.co', 'sb_publishable_4VK-_NW-WwunhNJVsUVF4w_4BF77gFo');
+
+const SB_URL = 'https://coyzukmbqfcsehqqbqyh.supabase.co';
+const SB_KEY = 'sb_publishable_4VK-_NW-WwunhNJVsUVF4w_4BF77gFo';
+function makeSb() {
+  var rem = '1';
+  try { rem = localStorage.getItem('onegames_remember') || '1'; } catch (e) {}
+  var storage = rem === '0' ? window.sessionStorage : window.localStorage;
+  return window.supabase.createClient(SB_URL, SB_KEY, { auth: { storage: storage } });
+}
+var sb = makeSb();
+
 function showError(msg) {
   document.getElementById('wrap').style.display = 'none';
-  const e = document.getElementById('err');
+  var e = document.getElementById('err');
   e.style.display = 'block';
-  e.innerHTML = '<h2>Game could not be loaded</h2><p>' + msg + '</p><p><a href="/onegames-platform/" style="color:#e94560">Back to ONE GAMES</a></p>';
+  var h = document.createElement('h2'); h.style.color = 'var(--accent)'; h.textContent = 'Game could not be loaded';
+  var p = document.createElement('p'); p.textContent = msg;
+  e.textContent = ''; e.appendChild(h); e.appendChild(p);
 }
 async function load() {
-  const id = new URLSearchParams(location.search).get('id');
+  var id = new URLSearchParams(location.search).get('id');
   if (!id) { showError('No game id provided.'); return; }
-  const { data: game, error } = await sb.from('games').select('*').eq('game_id', id).single();
-  if (error || !game) { showError('Game not found.'); return; }
-  const { data: u } = await sb.auth.getUser();
-  const user = u ? u.user : null;
-  const isOwner = user && user.id === game.developer_id;
-  if (game.status !== 'published' && !isOwner) { showError('This game is not published.'); return; }
+  var game = null;
+  var pub = await sb.from('public_games').select('*').eq('game_id', id).maybeSingle();
+  if (pub.data) game = pub.data;
+  if (!game) {
+    var own = await sb.from('games').select('*').eq('game_id', id).maybeSingle();
+    if (own.data) game = own.data;
+  }
+  if (!game) { showError('Game not found or not published.'); return; }
   document.getElementById('gtitle').textContent = game.title;
   document.title = 'ONE GAMES - ' + game.title;
   try {
-    const { data: blob, error: derr } = await sb.storage.from('game-files').download(game.storage_path);
-    if (derr) throw derr;
-    const text = await blob.text();
-    const frame = document.getElementById('frame');
+    var dl = await sb.storage.from('game-files').download(game.storage_path);
+    if (dl.error) throw dl.error;
+    var text = await dl.data.text();
+    var frame = document.getElementById('frame');
     document.getElementById('loading').style.display = 'none';
     frame.style.display = 'block';
     frame.removeAttribute('src');
     frame.srcdoc = text;
-    sb.from('games').update({ view_count: (game.view_count || 0) + 1 }).eq('game_id', id).then(function(){}, function(){});
+    sb.rpc('increment_view', { p_game_id: id }).then(function(){}, function(){});
   } catch (e) { showError('Failed to download game file: ' + e.message); }
 }
 load();
-setTimeout(function(){ var t = document.getElementById('gtitle'); if (t && t.textContent === 'Loading...') { showError('Timed out waiting for the game.'); } }, 15000);
+setTimeout(function(){ var t=document.getElementById('gtitle'); if (t && t.textContent === 'Loading...') showError('Timed out waiting for the game.'); }, 15000);
 </script></body></html>

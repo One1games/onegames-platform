@@ -7,25 +7,127 @@
   .card{background:var(--secondary);padding:1.5rem;border-radius:8px;margin-bottom:1.5rem}
   h2{color:var(--accent);margin-bottom:1rem}
   .nav a{color:var(--accent);text-decoration:none;margin-right:1rem}
-  .game-list{display:grid;gap:1rem}
-  @media(min-width:600px){.game-list{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
-  .game-item{padding:.5rem;border-radius:4px;background:var(--primary)}
-  .upload-btn{background:var(--accent);color:var(--primary);border:none;padding:.75rem 1.5rem;border-radius:4px;font-weight:bold;cursor:pointer}
-  .upload-btn:hover{background:#ff6b7f}
+  .btn{display:inline-block;padding:.5rem 1rem;background:var(--accent);color:var(--primary);border:none;border-radius:4px;font-weight:bold;text-decoration:none;cursor:pointer;margin:.25rem}
+  .btn:hover{background:#ff6b7f}
+  .btn-danger{background:#ef4444}
+  .btn-danger:hover{background:#f87171}
+  .game-item{background:var(--primary);padding:1rem;border-radius:8px;margin-bottom:0.5rem}
+  .game-item h4{color:var(--accent);margin-bottom:0.5rem}
+  .game-item .meta{font-size:0.85rem;color:var(--muted)}
+  .status-badge{padding:.1rem .5rem;border-radius:4px;font-size:0.75rem;text-transform:uppercase}
+  .status-published{background:rgba(0,230,118,.2);color:#00e676}
+  .status-draft{background:rgba(255,203,0,.2);color:#ffcb00}
+  .msg{margin-bottom:1rem;padding:.5rem;border-radius:4px}
+  .error{color:#ff6b7f;background:rgba(255,107,111,.1)}
+  .success{color:#00e676;background:rgba(0,230,118,.1)}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head><body>
 <div class="card"><h2>Developer Dashboard</h2><div class="nav"><a href="/onegames-platform/">Home</a> | <a href="/onegames-platform/dev/logout.html">Logout</a></div>
-<p>Welcome back, <strong id="user">Developer</strong></p>
-<p>Games uploaded: <span id="count">Loading...</span></p>
-<div class="game-list" id="games"></div></div>
-<div class="card"><h3>Upload New Game</h3><p>Upload an HTML game to publish on ONE GAMES.</p><button class="upload-btn" onclick="location.href='/onegames-platform/game/upload.html'">Upload Game</button></div>
+<div id="msg"></div>
+<p>Welcome back, <strong id="user-email">Developer</strong></p>
+<h3>My Games</h3>
+<div class="game-list" id="game-list"><div class="loading">Loading games...</div></div>
+<button class="btn" onclick="location.href='/onegames-platform/game/upload.html'">Upload New Game</button></div>
 <script>
-const supabaseUrl = 'https://coyzukmbqfcsehqqbqyh.supabase.co';
-const supabaseKey = 'sb_publishable_4VK-_NW-WwunhNJVsUVF4w_4BF77gFo';
-const supabase = supabase.createClient(supabaseUrl, supabaseKey);
-const devId = localStorage.getItem('dev_id');
-document.getElementById('user').textContent = localStorage.getItem('dev_username')||'Developer';
-fetch('/onegames-platform/api/games').then(r=>r.json()).then(d=>{const g=d.games||[];document.getElementById('count').textContent=g.length;
-const list=document.getElementById('games');list.innerHTML='';g.forEach(x=>{const item=document.createElement('div');item.className='game-item';item.textContent=x.description||'Game';list.appendChild(item)})}).catch(()=>{})
-</script></body></html>
+const SUPABASE_URL = 'https://coyzukmbqfcsehqqbqyh.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_4VK-_NW-WwunhNJVsUVF4w_4BF77gFo';
+const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+async function init() {
+  const { data: { user }, error } = await supabase.auth.getUser();
+  if (error || !user) {
+    window.location.href = '/onegames-platform/dev/login.html';
+    return;
+  }
+  document.getElementById('user-email').textContent = user.email;
+  loadGames(user.id);
+}
+
+async function loadGames(devId) {
+  const list = document.getElementById('game-list');
+  const msg = document.getElementById('msg');
+  try {
+    const { data, error } = await supabase.storage.from('game-files').list('metadata/games', { limit: 100, sortBy: { column: 'name', order: 'desc' } });
+    if (error) throw error;
+    
+    const myGames = [];
+    for (const file of data) {
+      if (file.name === '.placeholder' || !file.name.endsWith('.json')) continue;
+      const { data: meta, error: merr } = await supabase.storage.from('game-files').download('metadata/games/' + file.name);
+      if (merr) continue;
+      const text = await meta.text();
+      const game = JSON.parse(text);
+      if (game.developer_id === devId) myGames.push(game);
+    }
+    
+    list.innerHTML = '';
+    if (myGames.length === 0) {
+      list.innerHTML = '<div class="empty">No games yet. Upload your first game!</div>';
+      return;
+    }
+    
+    myGames.forEach(game => {
+      const item = document.createElement('div');
+      item.className = 'game-item';
+      const statusClass = game.status === 'published' ? 'status-published' : 'status-draft';
+      item.innerHTML = \`
+        <h4>\${game.title || 'Untitled'}</h4>
+        <div class="meta">ID: \${game.game_id} | Status: <span class="status-badge \${statusClass}">\${game.status}</span> | Size: \${game.file_size || 0} bytes</div>
+        <p>\${game.description || 'No description'}</p>
+        <div style="margin-top:0.5rem">
+          \${game.status === 'published' ? '<button class="btn btn-danger" onclick="unpublishGame(\'' + game.game_id + '\')">Unpublish</button>' : '<button class="btn" onclick="publishGame(\'' + game.game_id + '\')">Publish</button>'}
+          <button class="btn" onclick="deleteGame(\'' + game.game_id + '\')">Delete</button>
+          \${game.status === 'published' ? '<a href="/onegames-platform/game/play.html?id=' + game.game_id + '" class="btn">Play</a>' : ''}
+        </div>
+      </div>
+      `;
+      list.appendChild(item);
+    });
+  } catch (err) {
+    list.innerHTML = '<div class="error">Error: ' + err.message + '</div>';
+    console.error(err);
+  }
+}
+
+async function publishGame(gameId) {
+  try {
+    const { data: meta, error: derr } = await supabase.storage.from('game-files').download('metadata/games/' + gameId + '.json');
+    if (derr) throw derr;
+    const game = JSON.parse(await meta.text());
+    game.status = 'published';
+    const { error: uerr } = await supabase.storage.from('game-files').upload('metadata/games/' + gameId + '.json', new TextEncoder().encode(JSON.stringify(game)), { upsert: true, contentType: 'application/json' });
+    if (uerr) throw uerr;
+    loadGames(game.developer_id);
+  } catch (err) { alert('Error: ' + err.message); }
+}
+
+async function unpublishGame(gameId) {
+  try {
+    const { data: meta, error: derr } = await supabase.storage.from('game-files').download('metadata/games/' + gameId + '.json');
+    if (derr) throw derr;
+    const game = JSON.parse(await meta.text());
+    game.status = 'draft';
+    const { error: uerr } = await supabase.storage.from('game-files').upload('metadata/games/' + gameId + '.json', new TextEncoder().encode(JSON.stringify(game)), { upsert: true, contentType: 'application/json' });
+    if (uerr) throw uerr;
+    loadGames(game.developer_id);
+  } catch (err) { alert('Error: ' + err.message); }
+}
+
+async function deleteGame(gameId) {
+  if (!confirm('Are you sure you want to delete this game?')) return;
+  try {
+    const { data: meta, error: derr } = await supabase.storage.from('game-files').download('metadata/games/' + gameId + '.json');
+    if (derr) throw derr;
+    const game = JSON.parse(await meta.text());
+    // Delete game file
+    await supabase.storage.from('game-files').remove(['games/' + game.filename]);
+    // Delete metadata
+    await supabase.storage.from('game-files').remove(['metadata/games/' + gameId + '.json']);
+    loadGames(game.developer_id);
+  } catch (err) { alert('Error: ' + err.message); }
+}
+
+init();
+</script>
+</body></html>

@@ -8,13 +8,46 @@
   .title{color:#e94560;text-align:center;padding:1rem}
   .error{text-align:center;padding:5rem;color:#636e72}
   .error h2{color:#e94560;margin-bottom:1rem}
-</style></head><body>
+  .nav{position:fixed;top:0;left:0;right:0;background:var(--secondary);padding:0.5rem 2rem;z-index:1000}
+  .nav a{color:var(--accent);text-decoration:none;margin-right:1rem}
+  :root{--primary:#1a1a2e;--secondary:#16213e;--accent:#e94560;--light:#f0f0f0}
+</style>
+</head><body>
+<div class="nav"><a href="/onegames-platform/">&larr; Back to ONE GAMES</a></div>
 <div class="wrapper"><div class="title" id="title">Loading game...</div>
-<iframe class="game-iframe" id="frame" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups-to-escape-sandbox" onload="document.getElementById('title').style.height='calc(100vh - 4rem)'" onerror="showError()"></iframe></div>
+<iframe class="game-iframe" id="frame" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups-to-escape-sandbox" onload="document.getElementById('title').style.display='none'" onerror="showError()"></iframe></div>
 <div class="error" id="err" style="display:none"><h2>Game Not Found</h2><p>This game is not available or has been removed.</p><button onclick="location.href='/onegames-platform/'">Back to Home</button></div>
 <script>
-const urlParams=new URLSearchParams(window.location.search);const gid=urlParams.get('id')||'unknown';
-fetch('https://coyzukmbqfcsehqqbqyh.supabase.co/rest/v1/games?select=*&id=eq.'+gid,{headers:{apikey:'sb_publishable_4VK-_NW-WwunhNJVsUVF4w_4BF77gFo',Authorization:'Bearer sb_publishable_4VK-_NW-WwunhNJVsUVF4w_4BF77gFo'}}).then(r=>r.json()).then(d=>{
-if(d&&d[0]){document.getElementById('title').textContent=d[0].description||'Game';document.getElementById('frame').src=d[0].file_url||'/onegames-platform/gamefile/'+gid}else{showError()}}).catch(showError)
-function showError(){document.getElementById('err').style.display='block';document.querySelector('.wrapper').style.display='none'}
-</script></body></html>
+const SUPABASE_URL = 'https://coyzukmbqfcsehqqbqyh.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_4VK-_NW-WwunhNJVsUVF4w_4BF77gFo';
+const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const urlParams = new URLSearchParams(window.location.search);
+const gid = urlParams.get('id') || 'unknown';
+
+async function loadGame() {
+  try {
+    const { data: meta, error: derr } = await supabase.storage.from('game-files').download('metadata/games/' + gid + '.json');
+    if (derr) throw derr;
+    const game = JSON.parse(await meta.text());
+    
+    if (game.status !== 'published') {
+      document.getElementById('err').innerHTML = '<h2>Game Not Published</h2><p>This game is not yet published.</p><button onclick="location.href='/onegames-platform/'">Back to Home</button>';
+      document.getElementById('err').style.display = 'block';
+      document.querySelector('.wrapper').style.display = 'none';
+      return;
+    }
+    
+    document.getElementById('title').textContent = game.title || 'Game';
+    document.getElementById('frame').src = 'https://coyzukmbqfcsehqqbqyh.supabase.co/storage/v1/object/public/game-files/games/' + game.filename;
+  } catch (err) { showError(); }
+}
+
+function showError() {
+  document.getElementById('err').style.display = 'block';
+  document.querySelector('.wrapper').style.display = 'none';
+}
+
+loadGame();
+</script>
+</body></html>

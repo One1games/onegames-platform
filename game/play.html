@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ONE GAMES - Play Game</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#000;color:#fff;min-height:100vh}
+  .wrapper{max-width:100%;height:calc(100vh-4rem)}
+  iframe{width:100%;height:100%;border:none}
+  .title{color:#e94560;text-align:center;padding:1rem}
+  .error{text-align:center;padding:5rem;color:#636e72}
+  .error h2{color:#e94560;margin-bottom:1rem}
+</style></head><body>
+<div class="wrapper"><div class="title" id="title">Loading game...</div>
+<iframe class="game-iframe" id="frame" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups-to-escape-sandbox" onload="document.getElementById('title').style.height='calc(100vh - 4rem)'" onerror="showError()"></iframe></div>
+<div class="error" id="err" style="display:none"><h2>Game Not Found</h2><p>This game is not available or has been removed.</p><button onclick="location.href='/onegames-platform/'">Back to Home</button></div>
+<script>
+const urlParams=new URLSearchParams(window.location.search);const gid=urlParams.get('id')||'unknown';
+fetch('https://coyzukmbqfcsehqqbqyh.supabase.co/rest/v1/games?select=*&id=eq.'+gid,{headers:{apikey:'sb_publishable_4VK-_NW-WwunhNJVsUVF4w_4BF77gFo',Authorization:'Bearer sb_publishable_4VK-_NW-WwunhNJVsUVF4w_4BF77gFo'}}).then(r=>r.json()).then(d=>{
+if(d&&d[0]){document.getElementById('title').textContent=d[0].description||'Game';document.getElementById('frame').src=d[0].file_url||'/onegames-platform/gamefile/'+gid}else{showError()}}).catch(showError)
+function showError(){document.getElementById('err').style.display='block';document.querySelector('.wrapper').style.display='none'}
+</script></body></html>

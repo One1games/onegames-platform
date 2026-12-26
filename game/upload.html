@@ -45,21 +45,21 @@
 <div class="group"><label>Category</label><input type="text" id="cat" value="general"></div>
 <button type="submit" class="btn" style="width:100%">Upload (as Draft)</button></form></div>
 <script>
-const supabase = window.supabase.createClient('https://coyzukmbqfcsehqqbqyh.supabase.co', 'sb_publishable_4VK-_NW-WwunhNJVsUVF4w_4BF77gFo');
+const sb = window.supabase.createClient('https://coyzukmbqfcsehqqbqyh.supabase.co', 'sb_publishable_4VK-_NW-WwunhNJVsUVF4w_4BF77gFo');
 document.getElementById('f').onsubmit = async function(e) {
   e.preventDefault();
   const msg = document.getElementById('msg');
   const file = document.getElementById('file').files[0];
   if (!file || !file.name.endsWith('.html')) { msg.innerHTML = '<div class="msg error">Only .html files</div>'; return; }
   if (file.size > 5*1024*1024) { msg.innerHTML = '<div class="msg error">Max 5MB</div>'; return; }
-  const { data: { user } } = await supabase.auth.getUser();
+  const { data: { user } } = await sb.auth.getUser();
   if (!user) { window.location.href = '/onegames-platform/dev/login.html'; return; }
   const gameId = 'game_' + crypto.randomUUID().replace(/-/g,'').slice(0,12);
   const fname = crypto.randomUUID().slice(0,8) + '_' + file.name.replace(/[^\w\.-]/g,'_');
   const path = 'games/' + fname;
-  const { error: uerr } = await supabase.storage.from('game-files').upload(path, file, {contentType:'text/html'});
+  const { error: uerr } = await sb.storage.from('game-files').upload(path, file, {contentType:'text/html'});
   if (uerr) { msg.innerHTML = '<div class="msg error">' + uerr.message + '</div>'; return; }
-  const { error: ierr } = await supabase.from('games').insert({game_id: gameId, title: document.getElementById('title').value, description: document.getElementById('desc').value, category: document.getElementById('cat').value, filename: fname, storage_path: path, developer_id: user.id, developer_email: user.email, status: 'draft', file_size: file.size});
+  const { error: ierr } = await sb.from('games').insert({game_id: gameId, title: document.getElementById('title').value, description: document.getElementById('desc').value, category: document.getElementById('cat').value, filename: fname, storage_path: path, developer_id: user.id, developer_email: user.email, status: 'draft', file_size: file.size});
   if (ierr) { msg.innerHTML = '<div class="msg error">' + ierr.message + '</div>'; return; }
   msg.innerHTML = '<div class="msg success">Uploaded as draft! Publish it from your dashboard.</div>';
   setTimeout(function(){ window.location.href = '/onegames-platform/dev/dashboard.html'; }, 1200);

@@ -40,12 +40,11 @@ async function load() {
     const { data: blob, error: derr } = await sb.storage.from('game-files').download(game.storage_path);
     if (derr) throw derr;
     const text = await blob.text();
-    const htmlBlob = new Blob([text], { type: 'text/html' });
-    const url = URL.createObjectURL(htmlBlob);
     const frame = document.getElementById('frame');
     document.getElementById('loading').style.display = 'none';
     frame.style.display = 'block';
-    frame.src = url;
+    frame.removeAttribute('src');
+    frame.srcdoc = text;
     sb.from('games').update({ view_count: (game.view_count || 0) + 1 }).eq('game_id', id).then(function(){}, function(){});
   } catch (e) { showError('Failed to download game file: ' + e.message); }
 }

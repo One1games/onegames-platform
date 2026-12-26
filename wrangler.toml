@@ -1,0 +1,11 @@
+name = "onegames-platform"
+main = "worker.js"
+compatibility_date = "2026-12-26"
+
+[[kv_namespaces]]
+binding = "ONEGAMES_KV"
+id = "1c51a681183e45bc81c45b51fef9e3f7"
+
+[[kv_namespaces]]
+binding = "GAME_FILES_KV"
+id = "08ea0ad1367e452b90e1d30ff5c578fb"

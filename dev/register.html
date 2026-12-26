@@ -35,7 +35,7 @@ document.getElementById('regForm').onsubmit = async(e) => {
   try {
     const { data, error } = await supabase.auth.signUp({ email, password });
     if (error) { msg.className = 'msg error'; msg.textContent = error.message; return; }
-    msg.className = 'msg success'; msg.textContent = 'Account created! Check your email to confirm, then login.';
+    msg.className = 'msg success'; msg.textContent = 'Account created! You are now logged in.';
     setTimeout(() => { window.location.href = '/onegames-platform/dev/login.html'; }, 2000);
   } catch (err) { msg.className = 'msg error'; msg.textContent = err.message; }
 };

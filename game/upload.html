@@ -13,31 +13,68 @@
   .btn{width:100%;padding:.75rem;background:var(--accent);color:var(--primary);border:none;border-radius:4px;font-weight:bold;cursor:pointer;margin-top:.5rem}
   .btn:hover{background:#ff6b7f}
   .msg{margin-bottom:1rem;padding:.5rem;border-radius:4px}
+  .error{color:#ff6b7f;background:rgba(255,107,111,.1)}
+  .success{color:#00e676;background:rgba(0,230,118,.1)}
   .back{color:var(--accent);text-decoration:none;font-size:.85rem;display:block;margin-bottom:1rem}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head><body>
-<div class="card"><h2>Upload HTML Game</h2><a href="/onegames-platform/dev/dashboard.html" class="back">&larr; Back to Dashboard</a>
-<div id="msg"></div><form id="uploadForm" enctype="multipart/form-data">
+<div class="card"><h2>Upload HTML Game</h2><a href="/onegames-platform/dev/dashboard.html" class="back">&larr; Back to Dashboard</a><div id="msg"></div><form id="uploadForm">
 <div class="group"><label>HTML Game File</label><input type="file" id="game_file" name="game_file" accept=".html" required></div>
-<div class="group"><label>Description</label><textarea id="description" name="description" placeholder="Brief description of your game..."></textarea></div>
-<div class="group"><label>Thumbnail (optional)</label><input type="text" id="thumbnail" name="thumbnail" placeholder="Optional thumbnail description"></div>
-<button type="submit" class="btn">Upload and Publish</button></form></div>
+<div class="group"><label>Game Title</label><input type="text" id="title" name="title" required placeholder="My Awesome Game"></div>
+<div class="group"><label>Description</label><textarea id="description" name="description" placeholder="What is your game about?"></textarea></div>
+<button type="submit" class="btn">Upload Game</button></form><div id="progress" style="margin-top:1rem;display:none"><div style="background:var(--accent);height:4px;border-radius:2px;width:0%"></div></div></div>
 <script>
-const supabaseUrl = 'https://coyzukmbqfcsehqqbqyh.supabase.co';
-const supabaseKey = 'sb_publishable_4VK-_NW-WwunhNJVsUVF4w_4BF77gFo';
-const supabase = supabase.createClient(supabaseUrl, supabaseKey);
+const SUPABASE_URL = 'https://coyzukmbqfcsehqqbqyh.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_4VK-_NW-WwunhNJVsUVF4w_4BF77gFo';
+const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-document.getElementById('uploadForm').onsubmit=async(e)=>{
-e.preventDefault();const file=document.getElementById('game_file').files[0];
-if(!file){document.getElementById('msg').innerHTML='<div class="msg error">Select a file</div>';return}
-if(!file.name.endsWith('.html')){document.getElementById('msg').innerHTML='<div class="msg error">Only .html files allowed</div>';return}
-const msg=document.getElementById('msg');
-try{const reader=new FileReader();reader.onload=async()=>{
-const arrayBuffer=reader.result;
-const {data,error}=await supabase.storage.from('game-files').upload(file.name,arrayBuffer,{contentType:'text/html'});
-if(error){msg.innerHTML='<div class="msg error">'+error.message+'</div>';return}
-msg.innerHTML='<div class="msg success">Game uploaded! Game ID: '+data.path+'</div>';
-};reader.readAsArrayBuffer(file)}catch(err){msg.innerHTML='<div class="msg error">'+err.message+'</div>'}
-}
-</script></body></html>
+document.getElementById('uploadForm').onsubmit = async(e) => {
+  e.preventDefault();
+  const file = document.getElementById('game_file').files[0];
+  const title = document.getElementById('title').value;
+  const description = document.getElementById('description').value;
+  const msg = document.getElementById('msg');
+  
+  if (!file) { msg.innerHTML = '<div class="msg error">Select a file</div>'; return; }
+  if (!file.name.endsWith('.html')) { msg.innerHTML = '<div class="msg error">Only .html files allowed</div>'; return; }
+  if (file.size > 5 * 1024 * 1024) { msg.innerHTML = '<div class="msg error">File too large (max 5MB)</div>'; return; }
+  
+  const { data: { user }, error: uerr } = await supabase.auth.getUser();
+  if (uerr || !user) { msg.innerHTML = '<div class="msg error">Please log in first</div>'; window.location.href = '/onegames-platform/dev/login.html'; return; }
+  
+  const gameId = 'game_' + crypto.randomUUID().slice(0, 12);
+  const safeName = file.name.replace(/[^\w\.-]/g, '_');
+  const finalFilename = crypto.randomUUID().slice(0, 8) + '_' + safeName;
+  
+  try {
+    msg.innerHTML = '<div class="msg">Uploading game file...</div>';
+    
+    // Upload game HTML file
+    const { data: uploadData, error: uerror } = await supabase.storage.from('game-files').upload('games/' + finalFilename, file, { contentType: 'text/html' });
+    if (uerror) throw uerror;
+    
+    // Upload metadata
+    const metadata = {
+      game_id: gameId,
+      title: title,
+      description: description,
+      filename: finalFilename,
+      developer_id: user.id,
+      developer_email: user.email,
+      developer_name: user.email,
+      status: 'draft',
+      uploaded_at: new Date().toISOString(),
+      file_size: file.size
+    };
+    
+    const { error: merr } = await supabase.storage.from('game-files').upload('metadata/games/' + gameId + '.json', new TextEncoder().encode(JSON.stringify(metadata)), { upsert: true, contentType: 'application/json' });
+    if (merr) throw merr;
+    
+    msg.innerHTML = '<div class="msg success">Game uploaded successfully! Game ID: ' + gameId + '</div>';
+    document.getElementById('uploadForm').reset();
+    setTimeout(() => { window.location.href = '/onegames-platform/dev/dashboard.html'; }, 1500);
+  } catch (err) { msg.innerHTML = '<div class="msg error">' + err.message + '</div>'; console.error(err); }
+};
+</script>
+</body></html>

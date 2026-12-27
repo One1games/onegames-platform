@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; connect-src 'self' https://*.supabase.co wss://*.supabase.co; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-src 'self' blob:; object-src 'none'; base-uri 'self'">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ONE GAMES Privacy Policy — what data is collected, why, who processes it (Supabase and GitHub), and how to request deletion.">
+  <meta name="description" content="ONE GAMES Privacy Policy — what data is collected, why, who processes it (Supabase, Wasmer and Google), and how to request deletion.">
   <title>Privacy Policy — ONE GAMES</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -102,8 +102,8 @@
     <div class="card">
       <p><strong>In short:</strong></p>
       <ul>
-        <li>We use Supabase for accounts, database, and game file storage, and GitHub Pages for the static web pages.</li>
-        <li>We do not currently use advertising trackers or analytics.</li>
+        <li>We use Supabase for accounts, database, and game file storage, Wasmer for hosting the web pages, and Google AdSense for homepage banner advertisements.</li>
+        <li>We use Google AdSense on the homepage for banner ads; we do not run our own analytics.</li>
         <li>Your data is <strong>not</strong> used to train AI models.</li>
         <li>You can delete your games yourself from the dashboard. Full account deletion is by contacting the operator &mdash; there is no self-serve account deletion yet.</li>
       </ul>
@@ -137,14 +137,15 @@
     <h3>2.4 Technical and log data</h3>
     <p>When you visit a page or play a game, your browser necessarily requests files from our providers. Those providers process technical data as part of serving the request:</p>
     <ul>
-      <li><strong>GitHub Pages</strong> (which serves the static frontend) processes request logs, including your IP address, under GitHub&rsquo;s policy.</li>
+      <li><strong>Wasmer</strong> (which serves the static frontend) processes request logs, including your IP address, under Wasmer&rsquo;s policy.</li>
+      <li><strong>Google AdSense</strong> (homepage advertisements only) processes technical data, cookies, and usage data needed to serve and measure ads, under Google&rsquo;s policies.</li>
       <li><strong>Supabase</strong> processes IP address and user-agent (browser/device) logs relating to authentication, database, and storage requests, under Supabase&rsquo;s policy.</li>
     </ul>
-    <p>ONE GAMES itself does not currently implement analytics or advertising tracking. That means we do not currently run our own analytics dashboards or ad trackers on your browsing. The provider logs above still exist because GitHub and Supabase process them to serve and secure the service, as described in Section 4.</p>
+    <p>ONE GAMES does not run its own analytics dashboards. On the homepage only, Google AdSense may set advertising cookies and process technical data to serve and measure ads (see Sections 4 and 5). No advertisements are shown inside games or on gameplay pages. The provider logs above still exist because Wasmer and Supabase process them to serve and secure the service, as described in Section 4.</p>
 
     <h3>2.5 What we do not collect</h3>
     <ul>
-      <li>We do not collect data through advertising trackers &mdash; none are currently implemented.</li>
+      <li>Apart from Google AdSense on the homepage (Section 4), we do not collect data through advertising trackers.</li>
       <li>We do not currently implement analytics.</li>
       <li>We do not use your data to train AI models.</li>
     </ul>
@@ -154,13 +155,13 @@
       <li><strong>Accounts:</strong> to create your developer account, sign you in, and keep you signed in.</li>
       <li><strong>Publishing:</strong> to store your uploaded game files and metadata, list your games, and serve them to players.</li>
       <li><strong>Playing:</strong> to deliver the web pages and game files your browser requests, and to display games in the browser sandbox.</li>
-      <li><strong>Security and operation:</strong> to authenticate requests, prevent abuse of accounts and uploads, and keep the service running. Provider logs (IP, user-agent) are used by GitHub and Supabase for these purposes under their own policies.</li>
+      <li><strong>Security and operation:</strong> to authenticate requests, prevent abuse of accounts and uploads, and keep the service running. Provider logs (IP, user-agent) are used by Wasmer and Supabase for these purposes under their own policies.</li>
       <li><strong>Contact:</strong> to respond to you if you email the operator about your account, a game, a takedown, or this policy.</li>
     </ul>
-    <p>We do not use the data above for advertising profiling, and we do not use it to train AI models.</p>
+    <p>We do not use the account data above for advertising profiling, and we do not use it to train AI models. Google may process data collected through AdSense on the homepage under Google&rsquo;s own policies (Section 4).</p>
 
     <h2>4. Who Processes Data (Processors)</h2>
-    <p>ONE GAMES uses two service providers to run the platform. They process data only to provide their service to us, under their own policies and terms:</p>
+    <p>ONE GAMES uses three service providers to run the platform. They process data only to provide their service to us, under their own policies and terms:</p>
     <table>
       <thead>
         <tr>
@@ -176,33 +177,39 @@
           <td>Account emails, password hashes (never plaintext), session tokens, profile and game metadata, uploaded game files, and IP / user-agent logs.</td>
         </tr>
         <tr>
-          <td><strong>GitHub Pages</strong></td>
+          <td><strong>Wasmer</strong></td>
           <td>Serves the static frontend (the web pages).</td>
-          <td>Request logs, including IP addresses, processed per GitHub&rsquo;s policy.</td>
+          <td>Request logs, including IP addresses, processed per Wasmer&rsquo;s policy.</td>
+        </tr>
+        <tr>
+          <td><strong>Google AdSense</strong></td>
+          <td>Serves banner advertisements on the homepage only. No ads are served inside games.</td>
+          <td>Technical data, advertising cookies, and ad-interaction data needed to serve, measure, and (where permitted) personalise ads, processed per Google&rsquo;s policies.</td>
         </tr>
       </tbody>
     </table>
     <p><strong>Cloudflare:</strong> a Cloudflare account exists, but it is <strong>not</strong> currently serving ONE GAMES user traffic &mdash; its Worker is unrouted. Cloudflare therefore does not currently process ONE GAMES user data as a hosting or proxy provider. If that changes in future, this policy will be updated to say so.</p>
-    <p>We share data with the providers above because that is how the service technically works. We do not use advertising trackers. Apart from the providers needed to run the service, and disclosures required by law, we do not share your personal data.</p>
+    <p>We share data with the providers above because that is how the service technically works. Apart from Google AdSense on the homepage, we do not use advertising trackers of our own. Apart from the providers needed to run the service, and disclosures required by law, we do not share your personal data.</p>
     <p>Provider policies:</p>
     <ul>
-      <li>GitHub: <a href="https://docs.github.com/en/site-policy/privacy-statements/github-general-privacy-statement">github.com &mdash; GitHub General Privacy Statement</a></li>
+      <li>Wasmer: wasmer.io privacy policy</li>
       <li>Supabase: <a href="https://supabase.com/privacy">supabase.com/privacy</a></li>
+      <li>Google: policies.google.com, including Google&rsquo;s partner-sites information about data collected by advertising partners</li>
     </ul>
 
     <h2>5. Cookies and Local Storage</h2>
     <ul>
-      <li><strong>No advertising or analytics cookies</strong> are currently implemented on ONE GAMES.</li>
+      <li><strong>Advertising cookies (Google AdSense, homepage only):</strong> when ads load on the homepage, Google may set cookies to serve and measure ads and to personalise them where permitted. ONE GAMES itself does not set analytics cookies. You can block or clear cookies in your browser settings.</li>
       <li><strong>Local storage for sign-in:</strong> when you sign in as a developer, the Supabase authentication session token is stored in your browser&rsquo;s <code>localStorage</code>. Your browser uses it to show you are signed in and to authorise dashboard requests. It stays on your device; signing out clears it.</li>
       <li>You can clear site data for ONE GAMES in your browser settings at any time. Doing so will sign you out. It does not delete your account or your uploaded games &mdash; for that, see Section 7.</li>
-      <li>Players who only browse or play games without signing in do not need an account session. Pages and game files are still requested from GitHub Pages and Supabase storage, which involves the provider request logs described in Section 2.4.</li>
+      <li>Players who only browse or play games without signing in do not need an account session. Pages and game files are still requested from Wasmer and Supabase storage, which involves the provider request logs described in Section 2.4.</li>
     </ul>
 
     <h2>6. How Long Data Is Kept</h2>
     <ul>
       <li><strong>Account, profile, and game metadata:</strong> kept in Supabase while your account exists and is needed to run the service.</li>
       <li><strong>Uploaded game files:</strong> kept in Supabase object storage while the game is published. When you delete a game from your dashboard, it is removed from the platform&rsquo;s published storage, subject to any copies or logs retained by providers under their own policies.</li>
-      <li><strong>Technical logs:</strong> IP addresses, user-agent data, and request logs held by GitHub and Supabase are retained for the periods those providers set out in their own policies. ONE GAMES does not control those provider retention periods.</li>
+      <li><strong>Technical logs:</strong> IP addresses, user-agent data, and request logs held by Wasmer and Supabase are retained for the periods those providers set out in their own policies. ONE GAMES does not control those provider retention periods.</li>
       <li><strong>Emails to the operator:</strong> kept only as long as needed to handle your request and related correspondence.</li>
     </ul>
 
@@ -210,7 +217,7 @@
     <h3>Deleting your games</h3>
     <p>You can delete your games at any time from your developer dashboard.</p>
     <h3>Deleting your full account</h3>
-    <p><strong>There is currently no self-serve account deletion.</strong> To request deletion of your full account and the personal data associated with it, email <a href="mailto:one1games@proton.me">one1games@proton.me</a> from the email address on your account, or clearly identify your account. After checking your request, we will delete your account data from the systems we control (including Supabase authentication, database records, and stored game files). Data in provider logs may remain for the retention periods set by GitHub or Supabase under their policies, as described in Section 6.</p>
+    <p><strong>There is currently no self-serve account deletion.</strong> To request deletion of your full account and the personal data associated with it, email <a href="mailto:one1games@proton.me">one1games@proton.me</a> from the email address on your account, or clearly identify your account. After checking your request, we will delete your account data from the systems we control (including Supabase authentication, database records, and stored game files). Data in provider logs may remain for the retention periods set by Wasmer or Supabase under their policies, as described in Section 6.</p>
     <p>Deleting your games yourself does not by itself delete your account. Deleting your account does not undo copies of a game&rsquo;s material that other people may already have downloaded while it was published.</p>
 
     <h2>8. Your Rights and Choices</h2>
@@ -237,8 +244,8 @@
     <h2>11. What We Do Not Do</h2>
     <div class="card">
       <ul>
-        <li>We do not currently run advertising trackers on ONE GAMES.</li>
-        <li>We do not currently implement analytics on ONE GAMES. (Provider request logs at GitHub and Supabase still exist, as described in Sections 2.4 and 4.)</li>
+        <li>Apart from Google AdSense banner ads on the homepage, we do not run advertising trackers.</li>
+        <li>We do not currently implement analytics on ONE GAMES. (Provider request logs at Wasmer and Supabase still exist, as described in Sections 2.4 and 4.)</li>
         <li>We do <strong>not</strong> use your account data, uploaded games, or other user data to train AI models.</li>
         <li>Cloudflare does not currently serve ONE GAMES user traffic.</li>
       </ul>

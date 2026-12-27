@@ -177,16 +177,20 @@ function showLoginRequired(){
 }
 /* ---- Immersive stage: automatic fullscreen (wrapper element) with expanded fallback ---- */
 var stageActive=false, stageInHistory=false;
+var stageReadyResolve=null, loadedGameText='', aspectAtLoad=null, stageReloaded=false, stageLoadAt=0;
+function stageSettled(){if(stageReadyResolve){var r=stageReadyResolve;stageReadyResolve=null;r();}}
 function tryLandscape(){
   try{
-    if(!(document.fullscreenElement||document.webkitFullscreenElement))return;
-    if(!window.matchMedia||!window.matchMedia('(orientation: portrait)').matches)return;
+    if(!(document.fullscreenElement||document.webkitFullscreenElement))return Promise.resolve();
+    if(!window.matchMedia||!window.matchMedia('(orientation: portrait)').matches)return Promise.resolve();
     if(screen.orientation&&typeof screen.orientation.lock==='function'){
-      var p=screen.orientation.lock('landscape');if(p&&p.catch)p.catch(function(){});
+      var p=screen.orientation.lock('landscape');
+      return (p&&p.then)?p.catch(function(){}):Promise.resolve();
     }
   }catch(e){}
+  return Promise.resolve();
 }
-function expandFallback(){document.body.classList.add('stage-expanded');}
+function expandFallback(){document.body.classList.add('stage-expanded');setTimeout(stageSettled,250);}
 function fsElement(){return document.fullscreenElement||document.webkitFullscreenElement||null;}
 function teardownStage(){
   if(!stageActive){document.body.classList.remove('stage-expanded');return;}
@@ -202,6 +206,7 @@ function teardownStage(){
 function leaveStageToDetail(){
   if(!stageActive)return;
   teardownStage();
+  loadedGameText='';
   var f=document.getElementById('frame');f.style.display='none';f.removeAttribute('srcdoc');
   document.getElementById('wrap').style.display='none';
   document.getElementById('loading').style.display='';
@@ -213,13 +218,15 @@ function enterStage(){
   stageActive=true;
   document.getElementById('exitFs').style.display='';
   try{history.pushState({ogStage:true},document.title,location.href);stageInHistory=true;}catch(e){}
+  var ready=new Promise(function(res){stageReadyResolve=res;});
+  setTimeout(stageSettled,1500);
   var el=document.getElementById('wrap');
   var req=el.requestFullscreen||el.webkitRequestFullscreen;
-  if(!req){expandFallback();return;}
+  if(!req){expandFallback();return ready;}
   try{
     var p=req.call(el,{navigationUI:'hide'});
-    if(p&&p.then)p.then(function(){tryLandscape();}).catch(function(){
-      try{var p2=req.call(el);if(p2&&p2.then)p2.then(function(){tryLandscape();}).catch(function(){expandFallback();});}catch(e){expandFallback();}
+    if(p&&p.then)p.then(function(){tryLandscape().then(function(){setTimeout(stageSettled,300);});}).catch(function(){
+      try{var p2=req.call(el);if(p2&&p2.then)p2.then(function(){tryLandscape().then(function(){setTimeout(stageSettled,300);});}).catch(function(){expandFallback();});}catch(e){expandFallback();}
     });
   }catch(e){
     try{var p3=req.call(el);if(p3&&p3.catch)p3.catch(function(){expandFallback();});}catch(e2){expandFallback();}
@@ -227,12 +234,13 @@ function enterStage(){
   setTimeout(function(){
     if(stageActive&&!fsElement()&&!document.body.classList.contains('stage-expanded'))expandFallback();
   },600);
+  return ready;
 }
 function onFsChange(){
   if(fsElement()===document.getElementById('wrap')){
     document.body.classList.remove('stage-expanded');
     document.getElementById('exitFs').style.display='';
-    tryLandscape();
+    tryLandscape().then(function(){setTimeout(stageSettled,300);});
   }else if(stageActive){
     leaveStageToDetail();
   }
@@ -241,6 +249,17 @@ document.addEventListener('fullscreenchange',onFsChange);
 document.addEventListener('webkitfullscreenchange',onFsChange);
 document.addEventListener('keydown',function(e){
   if(e.key==='Escape'&&stageActive&&!fsElement())leaveStageToDetail();
+});
+window.addEventListener('resize',function(){
+  /* Games that size their canvas once at startup: if the device rotates within
+     the first seconds after load, reload the game once at the correct size. */
+  if(!stageActive||!loadedGameText||stageReloaded)return;
+  if(Date.now()-stageLoadAt>8000)return;
+  var nowLandscape=window.innerWidth>window.innerHeight;
+  if(aspectAtLoad!==null&&nowLandscape!==aspectAtLoad){
+    stageReloaded=true;aspectAtLoad=nowLandscape;
+    var f=document.getElementById('frame');f.removeAttribute('srcdoc');void f.offsetWidth;f.srcdoc=loadedGameText;
+  }
 });
 window.addEventListener('popstate',function(){
   if(stageInHistory&&stageActive){stageInHistory=false;leaveStageToDetail();}
@@ -251,11 +270,14 @@ async function startGame(){
   var btn=document.getElementById('playBtn');btn.disabled=true;btn.textContent='Loading game…';
   document.getElementById('detail').style.display='none';
   document.getElementById('wrap').style.display='block';
-  enterStage();
+  var stageReady=enterStage();
   try{
     var dl=await sb.storage.from('game-files').download(game.storage_path);
     if(dl.error) throw dl.error;
     var text=await dl.data.text();
+    await stageReady;
+    if(!stageActive)return;
+    loadedGameText=text;aspectAtLoad=window.innerWidth>window.innerHeight;stageLoadAt=Date.now();stageReloaded=false;
     document.getElementById('loading').style.display='none';
     var frame=document.getElementById('frame');
     frame.style.display='block';

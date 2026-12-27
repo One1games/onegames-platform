@@ -41,6 +41,7 @@ fetch(home+'?__ogcheck='+Date.now(),{cache:'no-store'}).then(function(r){return 
 </div>
 <p class="small" id="mp-presence" style="margin-top:.6rem"></p>
 </div>
+<div class="msg success" id="mp-disabled-note" style="display:none;margin-top:1.2rem">Multiplayer is temporarily unavailable. It will return in a future update.</div>
 </div>
 </div></div>
 
@@ -55,6 +56,8 @@ function makeSb(){var rem='1';try{rem=localStorage.getItem('onegames_remember')|
 var sb = makeSb();
 var currentGame = null;
 var me = null, mpChannel = null, mpHeartbeat = null, mpSession = null;
+var MP_ENABLED=false;
+async function loadMpFlag(){try{var r=await sb.from('feature_flags').select('enabled').eq('key','multiplayer').maybeSingle();if(r.data&&r.data.enabled)MP_ENABLED=true;}catch(e){}}
 function mpMsg(kind,text){var m=document.getElementById('mp-msg');if(!m)return;m.className='msg '+kind;m.textContent=text;}
 async function loadMpSessions(){
   var box=document.getElementById('mp-sessions');
@@ -289,7 +292,11 @@ async function load(){
   document.getElementById('wrap').style.display='none';
   document.getElementById('detail').style.display='block';
   document.getElementById('playBtn').addEventListener('click',startGame);
-  if(game.multiplayer_enabled){
+  await loadMpFlag();
+  if(game.multiplayer_enabled&&!MP_ENABLED){
+    document.getElementById('mp-disabled-note').style.display='block';
+  }
+  if(game.multiplayer_enabled&&MP_ENABLED){
     document.getElementById('mp-block').style.display='block';
     document.getElementById('mp-max').textContent=game.max_players||8;
     document.getElementById('mp-create').addEventListener('click',createSession);

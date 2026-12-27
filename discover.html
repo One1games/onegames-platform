@@ -53,13 +53,15 @@ const SB_URL = 'https://coyzukmbqfcsehqqbqyh.supabase.co';
 const SB_KEY = 'sb_publishable_4VK-_NW-WwunhNJVsUVF4w_4BF77gFo';
 function makeSb(){var rem='1';try{rem=localStorage.getItem('onegames_remember')||'1';}catch(e){}var st=rem==='0'?window.sessionStorage:window.localStorage;return window.supabase.createClient(SB_URL,SB_KEY,{auth:{storage:st}});}
 var sb = makeSb();
+var MP_ENABLED=false;
+async function loadMpFlag(){try{var r=await sb.from('feature_flags').select('enabled').eq('key','multiplayer').maybeSingle();if(r.data&&r.data.enabled)MP_ENABLED=true;}catch(e){}}
 var allGames = [], activeCat = 'all';
 function showMsg(kind,text){var m=document.getElementById('msg');m.className='msg '+kind;m.textContent=text;}
 function card(g){
   var a=document.createElement('a');a.className='game-card';a.href='./game/play.html?id='+encodeURIComponent(g.game_id);
   var h=document.createElement('h3');h.textContent=g.title||'Untitled';
   var d=document.createElement('p');d.textContent=g.description||'';
-  var m=document.createElement('div');m.className='meta';m.textContent=(g.category||'general')+' · Views: '+(g.view_count||0)+(g.multiplayer_enabled?' · Multiplayer':'');
+  var m=document.createElement('div');m.className='meta';m.textContent=(g.category||'general')+' · Views: '+(g.view_count||0)+(MP_ENABLED&&g.multiplayer_enabled?' · Multiplayer':'');
   if(g.thumbnail_path){var im=document.createElement('img');im.className='game-thumb';im.alt='';im.loading='lazy';im.src=SB_URL+'/storage/v1/object/public/thumbnails/'+g.thumbnail_path;a.appendChild(im);}
   a.appendChild(h);a.appendChild(d);a.appendChild(m);return a;
 }
@@ -80,6 +82,7 @@ function render(){
   document.getElementById('count').textContent=list.length+' game'+(list.length===1?'':'s');
 }
 async function load(){
+  await loadMpFlag();
   var res=await sb.from('public_games').select('*').order('created_at',{ascending:false});
   var grid=document.getElementById('grid');
   if(res.error){grid.innerHTML='';var d=document.createElement('div');d.className='empty';d.textContent='Could not load games: '+res.error.message;grid.appendChild(d);return;}

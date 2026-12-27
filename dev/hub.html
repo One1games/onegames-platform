@@ -49,9 +49,10 @@ fetch(home+'?__ogcheck='+Date.now(),{cache:'no-store'}).then(function(r){return 
 <div id="draft-list"><p class="small">Loading…</p></div>
 </section>
 
-<section class="section" style="padding-top:0">
+<section class="section" style="padding-top:0" id="mp-section">
 <div class="section-head"><h2>Multiplayer / Hosting</h2><span class="badge developer">Free Developer Allowance</span></div>
-<div class="card">
+<div class="msg success" id="mp-disabled-note" style="display:none">Multiplayer is temporarily unavailable. It will return in a future update.</div>
+<div class="card" id="mp-card">
 <p class="small">Every developer gets the same free allowance — no billing, no paid plans, no upgrades. Sessions run on ONE GAMES’ shared free infrastructure: players connect through a hosted realtime relay and session capacity/timeouts are enforced server-side. This is shared session hosting, not a dedicated per-game server process.</p>
 <div class="stat-grid" style="grid-template-columns:repeat(3,1fr);margin-top:1rem">
 <div class="stat"><b id="mp-hosted">–</b><span>Your active sessions</span></div>
@@ -72,7 +73,7 @@ fetch(home+'?__ogcheck='+Date.now(),{cache:'no-store'}).then(function(r){return 
 function ogSend(event, payload) { parent.postMessage({ og: 'broadcast', event: event, payload: payload }, '*'); }</pre>
 <p class="small" style="margin-top:.6rem">Relay payloads are capped at 8 KB and are <strong>not server-validated</strong> — treat peer messages as untrusted input and validate anything that matters in your game code.</p>
 </div>
-<div class="section-head" style="margin-top:1.4rem"><h2>Active Sessions — Your Games</h2></div>
+<div class="section-head" style="margin-top:1.4rem" id="mp-sessions-head"><h2>Active Sessions — Your Games</h2></div>
 <div id="mp-sessions"><p class="small">Loading sessions…</p></div>
 </section>
 </main>
@@ -84,6 +85,12 @@ const SB_KEY = 'sb_publishable_4VK-_NW-WwunhNJVsUVF4w_4BF77gFo';
 function makeSb(){var rem='1';try{rem=localStorage.getItem('onegames_remember')||'1';}catch(e){}var st=rem==='0'?window.sessionStorage:window.localStorage;return window.supabase.createClient(SB_URL,SB_KEY,{auth:{storage:st}});}
 var sb = makeSb();
 function showMsg(kind,text){var m=document.getElementById('msg');m.className='msg '+kind;m.textContent=text;}
+var MP_ENABLED=false;
+async function loadMpFlag(){try{var r=await sb.from('feature_flags').select('enabled').eq('key','multiplayer').maybeSingle();if(r.data&&r.data.enabled)MP_ENABLED=true;}catch(e){}}
+function showMpDisabled(){
+  var n=document.getElementById('mp-disabled-note');if(n)n.style.display='block';
+  ['mp-card','mp-sessions-head','mp-sessions'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none';});
+}
 var myGames=[];
 async function ensureProfile(user){
   var meta=user.user_metadata||{};
@@ -108,17 +115,19 @@ function gameRow(g){
   var h=document.createElement('div');h.className='who';h.textContent=g.title||'Untitled';
   var meta=document.createElement('div');meta.className='meta';
   meta.textContent=(g.category||'general')+' · views '+(g.view_count||0)+' · '+new Date(g.created_at).toLocaleDateString()
-    +' · multiplayer '+(g.multiplayer_enabled?('ON (max '+(g.max_players||8)+')'):'OFF');
+    +(MP_ENABLED?(' · multiplayer '+(g.multiplayer_enabled?('ON (max '+(g.max_players||8)+')'):'OFF')):'');
   var txt=document.createElement('div');txt.appendChild(h);txt.appendChild(meta);left.appendChild(txt);row.appendChild(left);
   var badge=document.createElement('span');badge.className='badge '+g.status;badge.textContent=g.status;row.appendChild(badge);
   var acts=document.createElement('div');acts.className='actions';
   acts.appendChild(mkBtn(g.thumbnail_path?'Change Thumbnail':'Set Thumbnail','btn-ghost',function(){pickThumbnail(g);}));
-  acts.appendChild(mkBtn(g.multiplayer_enabled?'Multiplayer: ON':'Enable Multiplayer', g.multiplayer_enabled?'btn-ghost':'', function(){setMp(g.game_id, !g.multiplayer_enabled, null);}));
-  var sel=document.createElement('select');sel.setAttribute('aria-label','Max players per session');
-  sel.style.cssText='flex:0 0 auto;width:auto;padding:.42rem .5rem;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;color:var(--ink)';
-  [2,4,6,8].forEach(function(n){var o=document.createElement('option');o.value=String(n);o.textContent=n+' players';if((g.max_players||8)===n)o.selected=true;sel.appendChild(o);});
-  sel.addEventListener('change',function(){setMp(g.game_id, !!g.multiplayer_enabled, parseInt(sel.value,10));});
-  acts.appendChild(sel);
+  if(MP_ENABLED){
+    acts.appendChild(mkBtn(g.multiplayer_enabled?'Multiplayer: ON':'Enable Multiplayer', g.multiplayer_enabled?'btn-ghost':'', function(){setMp(g.game_id, !g.multiplayer_enabled, null);}));
+    var sel=document.createElement('select');sel.setAttribute('aria-label','Max players per session');
+    sel.style.cssText='flex:0 0 auto;width:auto;padding:.42rem .5rem;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;color:var(--ink)';
+    [2,4,6,8].forEach(function(n){var o=document.createElement('option');o.value=String(n);o.textContent=n+' players';if((g.max_players||8)===n)o.selected=true;sel.appendChild(o);});
+    sel.addEventListener('change',function(){setMp(g.game_id, !!g.multiplayer_enabled, parseInt(sel.value,10));});
+    acts.appendChild(sel);
+  }
   if(g.status==='published'){
     acts.appendChild(mkBtn('Unpublish','btn-danger',function(){setStatus(g.game_id,'draft');}));
     var play=document.createElement('a');play.className='btn btn-sm';play.href='../game/play.html?id='+encodeURIComponent(g.game_id);play.textContent='Play';acts.appendChild(play);
@@ -213,6 +222,7 @@ async function init(){
   var prof;
   try{prof=await ensureProfile(user);}catch(e){showMsg('error','Profile error: '+e.message);return;}
   if(prof.is_active===false){await sb.auth.signOut();showMsg('error','This developer account has been disabled.');return;}
+  await loadMpFlag();
   if(prof.account_type!=='developer'){
     document.getElementById('who').textContent='';
     var p=document.createElement('p');p.style.color='var(--muted)';
@@ -221,6 +231,7 @@ async function init(){
     var a=document.createElement('a');a.className='btn';a.href='../profile.html';a.textContent='Go to Profile';a.style.marginTop='1rem';document.getElementById('pub-list').appendChild(a);
     document.getElementById('draft-list').textContent='';
     document.getElementById('mp-sessions').innerHTML='<div class="empty">Multiplayer hosting is for Developer accounts. Upgrade from your Profile to enable it on your games.</div>';
+    if(!MP_ENABLED)showMpDisabled();
     return;
   }
   document.getElementById('who').textContent='Signed in as @'+prof.username+' · '+user.email;
@@ -239,7 +250,7 @@ async function init(){
   pub.forEach(function(g){listEl.appendChild(gameRow(g));});
   if(!draft.length) draftEl.innerHTML='<div class="empty">No drafts. Upload something new.</div>';
   draft.forEach(function(g){draftEl.appendChild(gameRow(g));});
-  loadMpSessions(user.id);
+  if(MP_ENABLED){loadMpSessions(user.id);}else{showMpDisabled();}
 }
 init();
 </script>

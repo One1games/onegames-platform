@@ -1,82 +1,112 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ONE GAMES - Break Out Of Your Imagination</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; connect-src 'self' https://*.supabase.co wss://*.supabase.co; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-src 'self' blob:; object-src 'none'; base-uri 'self'">
-<style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  :root{--primary:#1a1a2e;--secondary:#16213e;--accent:#e94560;--light:#f0f0f0;--muted:#9aa3b2}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--primary);color:var(--light);min-height:100vh}
-  header{background:var(--secondary);padding:1rem 2rem}
-  .hc{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
-  .logo{font-size:1.5rem;font-weight:bold} .nav a{margin-left:1.5rem;color:var(--light);text-decoration:none}
-  .wrap{max-width:440px;margin:2rem auto;padding:0 1rem}
-  .card{background:var(--secondary);padding:2rem;border-radius:10px}
-  h1,h2{color:var(--accent);margin-bottom:1rem} h3{margin:1rem 0 .5rem}
-  .group{margin-bottom:1rem} .group label{display:block;margin-bottom:.4rem;font-size:.9rem}
-  .group input[type=text],.group input[type=email],.group input[type=password],.group textarea{width:100%;padding:.7rem;background:var(--primary);border:1px solid #333;border-radius:6px;color:var(--light)}
-  .group textarea{min-height:90px}
-  .btn{display:inline-block;width:100%;padding:.75rem;background:var(--accent);color:#fff;border:none;border-radius:6px;font-weight:bold;cursor:pointer;text-align:center;text-decoration:none}
-  .btn:hover{background:#ff5470} .btn:disabled{opacity:.5;cursor:not-allowed}
-  .btn-secondary{background:transparent;border:1px solid var(--accent);color:var(--accent)}
-  .msg{margin-bottom:1rem;padding:.6rem;border-radius:6px;display:none}
-  .msg.error{display:block;color:#ff8fa0;background:rgba(255,84,112,.12)}
-  .msg.success{display:block;color:#7bf1a8;background:rgba(46,204,113,.12)}
-  .small{font-size:.85rem;color:var(--muted)} .center{text-align:center}
-  .row{display:flex;gap:.5rem;align-items:center} .row input{flex:1}
-  .eye{background:none;border:none;color:var(--muted);cursor:pointer;font-size:.85rem;padding:.3rem}
-  .strength{font-size:.8rem;color:var(--muted);margin-top:.3rem}
-  a{color:var(--accent)}
-  .game-grid{display:grid;gap:1.2rem} @media(min-width:640px){.game-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}}
-  .game-card{background:var(--secondary);border-radius:10px;padding:1rem;cursor:pointer}
-  .game-card h3{margin:0 0 .4rem} .game-card p{color:var(--muted);font-size:.9rem}
-  .game-item{background:var(--secondary);border-radius:8px;padding:1rem;margin-bottom:.8rem}
-  .badge{font-size:.7rem;padding:.15rem .5rem;border-radius:20px;text-transform:uppercase}
-  .badge.published{background:rgba(46,204,113,.2);color:#7bf1a8} .badge.draft{background:rgba(241,196,15,.2);color:#f1c40f}
-  .actions{margin-top:.6rem;display:flex;gap:.5rem;flex-wrap:wrap}
-  .actions .btn{width:auto;padding:.45rem .9rem}
-  .btn-danger{background:#c0392b}
-  section.hero{padding:2.5rem 1rem;text-align:center;background:var(--secondary)}
-  .section{max-width:1100px;margin:0 auto;padding:1.5rem 1rem}
-  footer{padding:1.5rem;text-align:center;color:var(--muted);font-size:.85rem}
-</style>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ONE GAMES — Break Out Of Your Imagination</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; connect-src 'self' https://*.supabase.co wss://*.supabase.co; img-src 'self' data: https: blob:; style-src 'self' 'unsafe-inline'; frame-src 'self' blob:; object-src 'none'; base-uri 'self'">
+<link rel="stylesheet" href="/onegames-platform/assets/og.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
 <body>
-<header><div class="hc"><div class="logo">ONE GAMES</div><nav class="nav"><a href="/onegames-platform/">Home</a><a href="/onegames-platform/dev/login.html">Developer Login</a><a href="/onegames-platform/dev/register.html">Register</a></nav></div></header>
-<section class="hero"><h1>BREAK OUT OF YOUR IMAGINATION</h1><p style="color:var(--muted)">The platform for independent game developers and players.</p></section>
-<section class="section"><h2>Published Games</h2><div class="game-grid" id="game-grid"><p class="small">Loading games...</p></div></section>
-<footer><p>ONE GAMES - <a href="/onegames-platform/legal/terms.html">Terms</a> | <a href="/onegames-platform/legal/privacy.html">Privacy</a></p></footer>
-<script>
+<header class="site"><div class="hc">
+<a class="brand" href="/onegames-platform/">ONE<span class="bolt">⚡</span>GAMES<small>BREAK OUT OF YOUR IMAGINATION</small></a>
+<nav class="main">
+<a class="active" href="/onegames-platform/">Home</a>
+<a href="/onegames-platform/discover.html">Discover</a>
+<a href="/onegames-platform/friends.html">Friends</a>
+<a href="/onegames-platform/dev/hub.html">Developer Hub</a>
+<a href="/onegames-platform/profile.html">Profile</a>
+</nav></div></header>
 
+<section class="hero"><div class="wrap">
+<div class="kicker">Independent Game Platform</div>
+<h1>Break out of<br>your <span class="blue">imagination</span></h1>
+<p>ONE GAMES is where independent developers publish and players discover HTML games — instantly in the browser, on any device.</p>
+<div class="hero-cta">
+<a class="btn" href="/onegames-platform/discover.html">Discover Games</a>
+<a class="btn btn-ghost" href="/onegames-platform/dev/register.html">Publish Your Game</a>
+</div></div></section>
+
+<main class="wrap">
+<section class="section">
+<div class="section-head"><h2>Featured Games</h2><a href="/onegames-platform/discover.html">View all →</a></div>
+<div class="game-grid" id="featured-grid" aria-busy="true">
+<div class="skl"><div class="bar med"></div><div class="bar"></div><div class="bar short"></div></div>
+<div class="skl"><div class="bar med"></div><div class="bar"></div><div class="bar short"></div></div>
+<div class="skl"><div class="bar med"></div><div class="bar"></div><div class="bar short"></div></div>
+</div></section>
+
+<section class="section" style="padding-top:0">
+<div class="section-head"><h2>Trending Now</h2><span class="small">Ranked by real plays</span></div>
+<div class="game-grid" id="trending-grid" aria-busy="true">
+<div class="skl"><div class="bar med"></div><div class="bar"></div><div class="bar short"></div></div>
+</div></section>
+
+<section class="section" style="padding-top:0">
+<div class="section-head"><h2>Recently Added</h2></div>
+<div class="game-grid" id="recent-grid" aria-busy="true">
+<div class="skl"><div class="bar med"></div><div class="bar"></div><div class="bar short"></div></div>
+</div></section>
+
+<section class="section" style="padding-top:0">
+<div class="section-head"><h2>Announcements</h2></div>
+<div class="card">
+<h3 style="font-family:var(--font);letter-spacing:.08em">FPS HUMANOID HAS LANDED</h3>
+<p class="small" style="margin:.5rem 0 1rem">Our first launch game is live. Log in, hit Play, and step into the arena — WASD to move, Space to jump, mouse to look around. More independent games from our first developers are on the way.</p>
+<a class="btn btn-sm" href="/onegames-platform/game/play.html?id=game_c050f58633c4">Play FPS Humanoid</a>
+</div></section>
+
+<section class="section" style="padding-top:0">
+<div class="section-head"><h2>Popular Developers</h2><span class="small">By published games</span></div>
+<div id="devs-list"><p class="small">Loading developers…</p></div>
+</section>
+
+<section class="section" style="padding-top:0">
+<div class="section-head"><h2>Jump In</h2></div>
+<div class="game-grid">
+<a class="game-card" href="/onegames-platform/discover.html"><h3>Discover</h3><p>Search, filter and sort every published game.</p><span class="meta">Browse the catalogue →</span></a>
+<a class="game-card" href="/onegames-platform/friends.html"><h3>Friends</h3><p>Find players, send requests, build your circle.</p><span class="meta">Open Friends →</span></a>
+<a class="game-card" href="/onegames-platform/dev/hub.html"><h3>Developer Hub</h3><p>Upload, publish and manage your own games.</p><span class="meta">Open Hub →</span></a>
+</div></section>
+</main>
+
+<footer>ONE GAMES — Break Out Of Your Imagination<br>
+<a href="/onegames-platform/legal/terms.html">Terms</a> · <a href="/onegames-platform/legal/privacy.html">Privacy</a> · <a href="/onegames-platform/dev/login.html">Login</a></footer>
+
+<script>
 const SB_URL = 'https://coyzukmbqfcsehqqbqyh.supabase.co';
 const SB_KEY = 'sb_publishable_4VK-_NW-WwunhNJVsUVF4w_4BF77gFo';
-function makeSb() {
-  var rem = '1';
-  try { rem = localStorage.getItem('onegames_remember') || '1'; } catch (e) {}
-  var storage = rem === '0' ? window.sessionStorage : window.localStorage;
-  return window.supabase.createClient(SB_URL, SB_KEY, { auth: { storage: storage } });
-}
+function makeSb(){var rem='1';try{rem=localStorage.getItem('onegames_remember')||'1';}catch(e){}var st=rem==='0'?window.sessionStorage:window.localStorage;return window.supabase.createClient(SB_URL,SB_KEY,{auth:{storage:st}});}
 var sb = makeSb();
-
-async function loadGames() {
-  var grid = document.getElementById('game-grid');
-  try {
-    var res = await sb.from('public_games').select('*').order('created_at', {ascending:false});
-    if (res.error) throw res.error;
-    grid.textContent = '';
-    if (!res.data || !res.data.length) { var p=document.createElement('p'); p.className='small'; p.textContent='No published games yet.'; grid.appendChild(p); return; }
-    res.data.forEach(function(g) {
-      var card = document.createElement('div'); card.className = 'game-card';
-      var h = document.createElement('h3'); h.style.color = 'var(--accent)'; h.textContent = g.title;
-      var d = document.createElement('p'); d.textContent = g.description || '';
-      var t = document.createElement('p'); t.className = 'small'; t.textContent = (g.category||'general') + ' | Views: ' + (g.view_count||0);
-      card.appendChild(h); card.appendChild(d); card.appendChild(t);
-      card.addEventListener('click', function() { location.href = '/onegames-platform/game/play.html?id=' + encodeURIComponent(g.game_id); });
-      grid.appendChild(card);
-    });
-  } catch (e) {
-    grid.textContent = '';
-    var p2 = document.createElement('p'); p2.className = 'small'; p2.textContent = 'Could not load games: ' + e.message; grid.appendChild(p2);
-  }
+function skelClear(id){document.getElementById(id).innerHTML='';document.getElementById(id).setAttribute('aria-busy','false');}
+function card(g){
+  var a=document.createElement('a');a.className='game-card';a.href='/onegames-platform/game/play.html?id='+encodeURIComponent(g.game_id);
+  var h=document.createElement('h3');h.textContent=g.title||'Untitled';
+  var d=document.createElement('p');d.textContent=g.description||'';
+  var m=document.createElement('div');m.className='meta';m.textContent=(g.category||'general')+' · Views: '+(g.view_count||0);
+  a.appendChild(h);a.appendChild(d);a.appendChild(m);return a;
 }
-loadGames();
-setTimeout(function(){ var g=document.getElementById('game-grid'); if (g && g.textContent.indexOf('Loading') > -1) g.textContent = 'Could not load games. Check your connection and reload.'; }, 10000);
-</script></body></html>
+function emptyState(el,text){el.innerHTML='';var d=document.createElement('div');d.className='empty';d.textContent=text;el.appendChild(d);}
+async function load(){
+  var res = await sb.from('public_games').select('*').order('created_at',{ascending:false});
+  var featured=document.getElementById('featured-grid'), trending=document.getElementById('trending-grid'), recent=document.getElementById('recent-grid');
+  if(res.error){[featured,trending,recent].forEach(function(el){emptyState(el,'Could not load games: '+res.error.message);});return;}
+  var games=res.data||[];
+  skelClear('featured-grid');skelClear('trending-grid');skelClear('recent-grid');
+  if(!games.length){emptyState(featured,'No published games yet. Be the first developer to publish.');emptyState(trending,'No trending games yet.');emptyState(recent,'Nothing here yet.');}
+  else{
+    games.slice(0,3).forEach(function(g){featured.appendChild(card(g));});
+    games.slice().sort(function(a,b){return (b.view_count||0)-(a.view_count||0);}).slice(0,3).forEach(function(g){trending.appendChild(card(g));});
+    games.slice(0,6).forEach(function(g){recent.appendChild(card(g));});
+  }
+  var devsEl=document.getElementById('devs-list');
+  var dv=await sb.from('public_developers').select('*').order('published_games',{ascending:false}).limit(5);
+  devsEl.textContent='';
+  if(dv.error||!dv.data||!dv.data.length){var p=document.createElement('p');p.className='small';p.textContent='Developer profiles appear here once games are published.';devsEl.appendChild(p);return;}
+  dv.data.forEach(function(d){
+    var row=document.createElement('div');row.className='list-row';
+    var who=document.createElement('span');who.className='who';who.textContent = d.username ? '@'+d.username : 'Independent Developer';
+    var meta=document.createElement('span');meta.className='meta';meta.textContent=d.published_games+' published · '+d.total_views+' views';
+    row.appendChild(who);row.appendChild(meta);devsEl.appendChild(row);
+  });
+}
+load();
+setTimeout(function(){['featured-grid'].forEach(function(id){var g=document.getElementById(id);if(g&&g.getAttribute('aria-busy')==='true'){g.innerHTML='';var d=document.createElement('div');d.className='empty';d.textContent='Loading is taking long. Check your connection and reload.';g.appendChild(d);}});},12000);
+</script>
+</body></html>

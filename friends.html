@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Friends — ONE GAMES</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; connect-src 'self' https://*.supabase.co wss://*.supabase.co; img-src 'self' data: https: blob:; style-src 'self' 'unsafe-inline'; frame-src 'self' blob:; object-src 'none'; base-uri 'self'">
+<link rel="stylesheet" href="/onegames-platform/assets/og.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
+<body>
+<header class="site"><div class="hc">
+<a class="brand" href="/onegames-platform/">ONE<span class="bolt">⚡</span>GAMES<small>BREAK OUT OF YOUR IMAGINATION</small></a>
+<nav class="main">
+<a href="/onegames-platform/">Home</a>
+<a href="/onegames-platform/discover.html">Discover</a>
+<a class="active" href="/onegames-platform/friends.html">Friends</a>
+<a href="/onegames-platform/dev/hub.html">Developer Hub</a>
+<a href="/onegames-platform/profile.html">Profile</a>
+</nav></div></header>
+
+<main class="wrap">
+<h1 class="page">Friends</h1>
+<p class="small">Find players and developers, send requests, and build your circle. Presence (online/offline) isn't tracked yet — your list shows your connections.</p>
+<div class="msg" id="msg"></div>
+
+<section class="section" style="padding-top:1.2rem">
+<div class="section-head"><h2>Find People</h2></div>
+<form id="searchForm" class="toolbar">
+<div class="grow group" style="margin:0"><label for="q">Search by username</label><input type="search" id="q" placeholder="e.g. founder"></div>
+<button class="btn" type="submit" style="flex:0 0 auto">Search</button>
+</form>
+<div id="results" style="margin-top:1rem"><p class="small">Search results appear here.</p></div>
+</section>
+
+<section class="section" style="padding-top:0">
+<div class="section-head"><h2>Incoming Requests</h2></div>
+<div id="incoming"><p class="small">Loading…</p></div>
+</section>
+
+<section class="section" style="padding-top:0">
+<div class="section-head"><h2>Sent Requests</h2></div>
+<div id="outgoing"><p class="small">Loading…</p></div>
+</section>
+
+<section class="section" style="padding-top:0">
+<div class="section-head"><h2>My Friends</h2><span class="small" id="friend-count"></span></div>
+<div id="friends"><p class="small">Loading…</p></div>
+</section>
+</main>
+<footer>ONE GAMES — Break Out Of Your Imagination<br><a href="/onegames-platform/legal/terms.html">Terms</a> · <a href="/onegames-platform/legal/privacy.html">Privacy</a></footer>
+
+<script>
+const SB_URL = 'https://coyzukmbqfcsehqqbqyh.supabase.co';
+const SB_KEY = 'sb_publishable_4VK-_NW-WwunhNJVsUVF4w_4BF77gFo';
+function makeSb(){var rem='1';try{rem=localStorage.getItem('onegames_remember')||'1';}catch(e){}var st=rem==='0'?window.sessionStorage:window.localStorage;return window.supabase.createClient(SB_URL,SB_KEY,{auth:{storage:st}});}
+var sb = makeSb();
+function showMsg(kind,text){var m=document.getElementById('msg');m.className='msg '+kind;m.textContent=text;}
+var me = null, myRows = [], nameById = {};
+async function resolveNames(ids){
+  var uniq=[...new Set(ids.filter(Boolean))];
+  if(!uniq.length) return {};
+  var r=await sb.from('public_profiles').select('id,username').in('id',uniq);
+  var map={};(r.data||[]).forEach(function(p){map[p.id]=p.username;});return map;
+}
+function rowEl(label, metaText){
+  var row=document.createElement('div');row.className='list-row';
+  var left=document.createElement('div');
+  var who=document.createElement('span');who.className='who';who.textContent=label;
+  var meta=document.createElement('span');meta.className='meta';meta.style.marginLeft='1rem';meta.textContent=metaText||'';
+  left.appendChild(who);left.appendChild(meta);row.appendChild(left);
+  var acts=document.createElement('div');acts.className='actions';
+  row.appendChild(acts);return {row:row,acts:acts};
+}
+function mkBtn(label,cls,fn){var b=document.createElement('button');b.className='btn btn-sm '+cls;b.textContent=label;b.addEventListener('click',fn);return b;}
+function existingWith(otherId){
+  return myRows.find(function(r){return r.requester_id===otherId||r.addressee_id===otherId;})||null;
+}
+async function loadAll(){
+  var u=await sb.auth.getUser();
+  if(!u.data||!u.data.user){location.href='/onegames-platform/dev/login.html';return;}
+  me=u.data.user;
+  var r=await sb.from('friendships').select('*').or('requester_id.eq.'+me.id+',addressee_id.eq.'+me.id).order('created_at',{ascending:false});
+  if(r.error){showMsg('error',r.error.message);return;}
+  myRows=r.data||[];
+  var otherIds=myRows.map(function(x){return x.requester_id===me.id?x.addressee_id:x.requester_id;});
+  nameById=await resolveNames(otherIds);
+  renderLists();
+}
+function renderLists(){
+  var incoming=myRows.filter(function(x){return x.addressee_id===me.id&&x.status==='pending';});
+  var outgoing=myRows.filter(function(x){return x.requester_id===me.id&&x.status==='pending';});
+  var friends=myRows.filter(function(x){return x.status==='accepted';});
+  var incEl=document.getElementById('incoming'),outEl=document.getElementById('outgoing'),frEl=document.getElementById('friends');
+  incEl.textContent='';outEl.textContent='';frEl.textContent='';
+  if(!incoming.length) incEl.innerHTML='<div class="empty">No incoming requests.</div>';
+  incoming.forEach(function(x){
+    var parts=rowEl('@'+(nameById[x.requester_id]||'player'),'request pending');
+    parts.acts.appendChild(mkBtn('Accept','',async function(){var u=await sb.from('friendships').update({status:'accepted',responded_at:new Date().toISOString()}).eq('id',x.id);if(u.error)showMsg('error',u.error.message);else{showMsg('success','Friend added!');loadAll();}}));
+    parts.acts.appendChild(mkBtn('Reject','btn-ghost',async function(){var u=await sb.from('friendships').delete().eq('id',x.id);if(u.error)showMsg('error',u.error.message);else loadAll();}));
+    incEl.appendChild(parts.row);
+  });
+  if(!outgoing.length) outEl.innerHTML='<div class="empty">No sent requests yet.</div>';
+  outgoing.forEach(function(x){
+    var parts=rowEl('@'+(nameById[x.addressee_id]||'player'),'waiting for response');
+    parts.acts.appendChild(mkBtn('Cancel','btn-ghost',async function(){var u=await sb.from('friendships').delete().eq('id',x.id);if(u.error)showMsg('error',u.error.message);else loadAll();}));
+    outEl.appendChild(parts.row);
+  });
+  document.getElementById('friend-count').textContent=friends.length+' friend'+(friends.length===1?'':'s');
+  if(!friends.length) frEl.innerHTML='<div class="empty">No friends yet. Search above to find people.</div>';
+  friends.forEach(function(x){
+    var other=x.requester_id===me.id?x.addressee_id:x.requester_id;
+    var parts=rowEl('@'+(nameById[other]||'player'),'friend');
+    parts.acts.appendChild(mkBtn('Remove','btn-danger',async function(){if(!confirm('Remove this friend?'))return;var u=await sb.from('friendships').delete().eq('id',x.id);if(u.error)showMsg('error',u.error.message);else loadAll();}));
+    frEl.appendChild(parts.row);
+  });
+}
+document.getElementById('searchForm').addEventListener('submit',async function(e){
+  e.preventDefault();
+  var q=document.getElementById('q').value.trim();
+  var box=document.getElementById('results');box.textContent='';
+  if(q.length<2){box.innerHTML='<div class="empty">Type at least 2 characters.</div>';return;}
+  var r=await sb.from('public_profiles').select('*').ilike('username','%'+q+'%').limit(10);
+  if(r.error){var d=document.createElement('div');d.className='empty';d.textContent=r.error.message;box.appendChild(d);return;}
+  var rows=r.data||[];
+  if(!rows.length){box.innerHTML='<div class="empty">No users match that search.</div>';return;}
+  rows.forEach(function(p){
+    var parts=rowEl('@'+p.username, p.id===me.id?'that is you':'');
+    if(p.id!==me.id){
+      var ex=existingWith(p.id);
+      if(ex){
+        var s=document.createElement('span');s.className='badge '+(ex.status==='accepted'?'published':'draft');
+        s.textContent=ex.status==='accepted'?'Friends':'Request sent';
+        parts.acts.appendChild(s);
+      }else{
+        parts.acts.appendChild(mkBtn('Add Friend','',async function(){
+          var ins=await sb.from('friendships').insert({requester_id:me.id,addressee_id:p.id,status:'pending'});
+          if(ins.error) showMsg('error',ins.error.message.includes('unique')||ins.error.message.includes('duplicate')?'A request already exists between you.':ins.error.message);
+          else{showMsg('success','Friend request sent to @'+p.username);loadAll();}
+        }));
+      }
+    }
+    box.appendChild(parts.row);
+  });
+});
+loadAll();
+</script>
+</body></html>

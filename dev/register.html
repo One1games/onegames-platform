@@ -1,47 +1,11 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ONE GAMES - Developer Registration</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; connect-src 'self' https://*.supabase.co wss://*.supabase.co; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-src 'self' blob:; object-src 'none'; base-uri 'self'">
-<style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  :root{--primary:#1a1a2e;--secondary:#16213e;--accent:#e94560;--light:#f0f0f0;--muted:#9aa3b2}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--primary);color:var(--light);min-height:100vh}
-  header{background:var(--secondary);padding:1rem 2rem}
-  .hc{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
-  .logo{font-size:1.5rem;font-weight:bold} .nav a{margin-left:1.5rem;color:var(--light);text-decoration:none}
-  .wrap{max-width:440px;margin:2rem auto;padding:0 1rem}
-  .card{background:var(--secondary);padding:2rem;border-radius:10px}
-  h1,h2{color:var(--accent);margin-bottom:1rem} h3{margin:1rem 0 .5rem}
-  .group{margin-bottom:1rem} .group label{display:block;margin-bottom:.4rem;font-size:.9rem}
-  .group input[type=text],.group input[type=email],.group input[type=password],.group textarea{width:100%;padding:.7rem;background:var(--primary);border:1px solid #333;border-radius:6px;color:var(--light)}
-  .group textarea{min-height:90px}
-  .btn{display:inline-block;width:100%;padding:.75rem;background:var(--accent);color:#fff;border:none;border-radius:6px;font-weight:bold;cursor:pointer;text-align:center;text-decoration:none}
-  .btn:hover{background:#ff5470} .btn:disabled{opacity:.5;cursor:not-allowed}
-  .btn-secondary{background:transparent;border:1px solid var(--accent);color:var(--accent)}
-  .msg{margin-bottom:1rem;padding:.6rem;border-radius:6px;display:none}
-  .msg.error{display:block;color:#ff8fa0;background:rgba(255,84,112,.12)}
-  .msg.success{display:block;color:#7bf1a8;background:rgba(46,204,113,.12)}
-  .small{font-size:.85rem;color:var(--muted)} .center{text-align:center}
-  .row{display:flex;gap:.5rem;align-items:center} .row input{flex:1}
-  .eye{background:none;border:none;color:var(--muted);cursor:pointer;font-size:.85rem;padding:.3rem}
-  .strength{font-size:.8rem;color:var(--muted);margin-top:.3rem}
-  a{color:var(--accent)}
-  .game-grid{display:grid;gap:1.2rem} @media(min-width:640px){.game-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}}
-  .game-card{background:var(--secondary);border-radius:10px;padding:1rem;cursor:pointer}
-  .game-card h3{margin:0 0 .4rem} .game-card p{color:var(--muted);font-size:.9rem}
-  .game-item{background:var(--secondary);border-radius:8px;padding:1rem;margin-bottom:.8rem}
-  .badge{font-size:.7rem;padding:.15rem .5rem;border-radius:20px;text-transform:uppercase}
-  .badge.published{background:rgba(46,204,113,.2);color:#7bf1a8} .badge.draft{background:rgba(241,196,15,.2);color:#f1c40f}
-  .actions{margin-top:.6rem;display:flex;gap:.5rem;flex-wrap:wrap}
-  .actions .btn{width:auto;padding:.45rem .9rem}
-  .btn-danger{background:#c0392b}
-  section.hero{padding:2.5rem 1rem;text-align:center;background:var(--secondary)}
-  .section{max-width:1100px;margin:0 auto;padding:1.5rem 1rem}
-  footer{padding:1.5rem;text-align:center;color:var(--muted);font-size:.85rem}
-</style>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ONE GAMES — Developer Registration</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://unpkg.com https://cdn.jsdelivr.net; img-src 'self' data: https: blob:; font-src 'self' data: https:; media-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://unpkg.com https://cdn.jsdelivr.net; frame-src 'self' blob:; object-src 'none'; base-uri 'self'">
+<link rel="stylesheet" href="/onegames-platform/assets/og.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
 <body>
-<div class="wrap"><div class="card">
-<h2>Create Developer Account</h2>
+<header class="site"><div class="hc"><a class="brand" href="/onegames-platform/">ONE<span class="bolt">⚡</span>GAMES<small>BREAK OUT OF YOUR IMAGINATION</small></a><nav class="main"><a href="/onegames-platform/">Home</a><a href="/onegames-platform/discover.html">Discover</a><a href="/onegames-platform/friends.html">Friends</a><a href="/onegames-platform/dev/hub.html" class="active">Developer Hub</a><a href="/onegames-platform/profile.html">Profile</a></nav></div></header>
+<main class="wrap narrow"><h1 class="page">Developer <span class="blue">Registration</span></h1><div class="card">
 <div class="msg" id="msg"></div>
 <form id="regForm">
 <div class="group"><label for="username">Username</label><input type="text" id="username" autocomplete="username" required minlength="3" maxlength="24"></div>
@@ -53,138 +17,83 @@
 <div class="row"><input type="password" id="confirm" autocomplete="new-password" required><button type="button" class="eye" id="eye2">show</button></div></div>
 <div class="group"><label><input type="checkbox" id="terms"> I accept the <a href="/onegames-platform/legal/terms.html" target="_blank">Terms &amp; Conditions</a></label></div>
 <div class="group"><label><input type="checkbox" id="privacy"> I accept the <a href="/onegames-platform/legal/privacy.html" target="_blank">Privacy Policy</a></label></div>
-<button class="btn" id="regBtn" type="submit">Create Account</button>
+<button class="btn" id="regBtn" type="submit" style="width:100%">Create Developer Account</button>
 </form>
-<p class="small center" style="margin-top:1rem">Already have an account? <a href="/onegames-platform/dev/login.html">Log in</a></p>
+<p class="small center" style="margin-top:1rem">Just want to play? <a href="/onegames-platform/register.html">Register as a Player</a> · Already have an account? <a href="/onegames-platform/dev/login.html">Log in</a></p>
 </div>
-
-<div class="card" id="verifyCard" style="display:none">
+<div class="card" id="verifyCard" style="display:none;margin-top:1rem">
 <h2>Verify your email</h2>
-<p class="small">We sent a verification email to <strong id="vEmail"></strong>. Enter the code from that email, or click the link inside it.</p>
+<p class="small">We sent a verification email to <strong id="vEmail"></strong>. Enter the code from that email, or click the link inside it. Developer privileges activate only after verification.</p>
 <div class="msg" id="vmsg"></div>
 <div class="group"><label for="code">Verification code</label><input type="text" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10"></div>
-<button class="btn" id="verifyBtn" type="button">Verify Email</button>
-<button class="btn btn-secondary" id="resendBtn" type="button" style="margin-top:.6rem">Resend code</button>
-<p class="small" style="margin-top:1rem">Code not arriving? Check spam/promotions. ONE GAMES currently sends mail via Supabase's built-in provider (rate-limited) until custom SMTP is configured by the operator.</p>
-</div></div>
+<button class="btn" id="verifyBtn" type="button" style="width:100%">Verify Email</button>
+<button class="btn btn-ghost" id="resendBtn" type="button" style="width:100%;margin-top:.6rem">Resend code</button>
+</div></div></main>
+<footer>ONE GAMES — Break Out Of Your Imagination<br><a href="/onegames-platform/legal/terms.html">Terms</a> · <a href="/onegames-platform/legal/privacy.html">Privacy</a></footer>
 <script>
 
 const SB_URL = 'https://coyzukmbqfcsehqqbqyh.supabase.co';
 const SB_KEY = 'sb_publishable_4VK-_NW-WwunhNJVsUVF4w_4BF77gFo';
-function makeSb() {
-  var rem = '1';
-  try { rem = localStorage.getItem('onegames_remember') || '1'; } catch (e) {}
-  var storage = rem === '0' ? window.sessionStorage : window.localStorage;
-  return window.supabase.createClient(SB_URL, SB_KEY, { auth: { storage: storage } });
-}
+function makeSb(){var rem='1';try{rem=localStorage.getItem('onegames_remember')||'1';}catch(e){}var st=rem==='0'?window.sessionStorage:window.localStorage;return window.supabase.createClient(SB_URL,SB_KEY,{auth:{storage:st}});}
 var sb = makeSb();
-
-function showMsg(kind, text){var m=document.getElementById('msg'); if(!m) return; m.className='msg '+kind; m.textContent=text;}
-
-function pwdScore(pw){
-  var s=0;
-  if (pw.length >= 8) s++;
-  if (/[a-z]/.test(pw)) s++;
-  if (/[A-Z]/.test(pw)) s++;
-  if (/[0-9]/.test(pw)) s++;
-  if (/[^A-Za-z0-9]/.test(pw)) s++;
-  return s;
-}
-function pwdOk(pw){ return pw.length >= 8 && pwdScore(pw) >= 3; }
-function strengthText(pw){ var s=pwdScore(pw); return pw.length===0?'':(s<=2?'Weak':(s===3?'Fair':(s===4?'Good':'Strong'))); }
-
-
-async function ensureProfile(user) {
-  var meta = user.user_metadata || {};
-  var uname = meta.username || (user.email ? user.email.split('@')[0] : 'developer');
-  var existing = await sb.from('profiles').select('*').eq('id', user.id).maybeSingle();
-  if (existing.data) return existing.data;
-  var ins = await sb.from('profiles').insert({ id: user.id, username: uname, email: user.email });
-  if (ins.error) {
-    var alt = uname + '-' + user.id.slice(0,4);
-    var ins2 = await sb.from('profiles').insert({ id: user.id, username: alt, email: user.email });
-    if (ins2.error) throw ins2.error;
-    return { id: user.id, username: alt, email: user.email, is_active: true };
+function showMsg(kind,text){var m=document.getElementById('msg');if(!m)return;m.className='msg '+kind;m.textContent=text;}
+function showVMsg(kind,text){var m=document.getElementById('vmsg');if(!m)return;m.className='msg '+kind;m.textContent=text;}
+function pwdScore(pw){var s=0;if(pw.length>=8)s++;if(/[a-z]/.test(pw))s++;if(/[A-Z]/.test(pw))s++;if(/[0-9]/.test(pw))s++;if(/[^A-Za-z0-9]/.test(pw))s++;return s;}
+function pwdOk(pw){return pw.length>=8&&pwdScore(pw)>=3;}
+function strengthText(pw){var s=pwdScore(pw);return pw.length===0?'':(s<=2?'Weak':(s===3?'Fair':(s===4?'Good':'Strong')));}
+async function ensureProfile(user){
+  var meta=user.user_metadata||{};
+  var ex=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();
+  if(ex.data) return ex.data;
+  var uname=meta.username||(user.email?user.email.split('@')[0]:'developer');
+  var atype=meta.account_type||(meta.username?'developer':'player');
+  var ins=await sb.from('profiles').insert({id:user.id,username:uname,email:user.email,account_type:atype});
+  if(ins.error){
+    var alt=uname+'-'+user.id.slice(0,4);
+    var ins2=await sb.from('profiles').insert({id:user.id,username:alt,email:user.email,account_type:atype});
+    if(ins2.error) throw ins2.error;
+    return {id:user.id,username:alt,email:user.email,account_type:atype,is_active:true};
   }
-  return { id: user.id, username: uname, email: user.email, is_active: true };
+  return {id:user.id,username:uname,email:user.email,account_type:atype,is_active:true};
 }
 
-var pendingEmail = '';
-var resendTimer = null;
-function toggleEye(btnId, inputId) {
-  document.getElementById(btnId).addEventListener('click', function() {
-    var i = document.getElementById(inputId);
-    i.type = i.type === 'password' ? 'text' : 'password';
-    this.textContent = i.type === 'password' ? 'show' : 'hide';
-  });
-}
-toggleEye('eye1','password'); toggleEye('eye2','confirm');
-document.getElementById('password').addEventListener('input', function() {
-  document.getElementById('strength').textContent = strengthText(this.value);
+var pendingEmail='';
+function toggleEye(b,i){document.getElementById(b).addEventListener('click',function(){var x=document.getElementById(i);x.type=x.type==='password'?'text':'password';this.textContent=x.type==='password'?'show':'hide';});}
+toggleEye('eye1','password');toggleEye('eye2','confirm');
+document.getElementById('password').addEventListener('input',function(){document.getElementById('strength').textContent=strengthText(this.value);});
+function startCooldown(){var b=document.getElementById('resendBtn');var left=60;b.disabled=true;b.textContent='Resend in '+left+'s';setInterval(function(){left--;if(left<=0){b.disabled=false;b.textContent='Resend code';}else b.textContent='Resend in '+left+'s';},1000);}
+function showVerify(email){pendingEmail=email;document.getElementById('vEmail').textContent=email;document.getElementById('verifyCard').style.display='block';document.getElementById('regForm').style.display='none';startCooldown();window.scrollTo(0,0);}
+document.getElementById('resendBtn').addEventListener('click',async function(){var r=await sb.auth.resend({type:'signup',email:pendingEmail,options:{emailRedirectTo:'https://one1games.github.io/onegames-platform/dev/verify.html'}});if(r.error)showVMsg('error',r.error.message);else{showVMsg('success','New code sent. Check your inbox (and spam).');startCooldown();}});
+document.getElementById('verifyBtn').addEventListener('click',async function(){
+  var code=document.getElementById('code').value.trim();
+  if(!code){showVMsg('error','Enter the verification code.');return;}
+  var r=await sb.auth.verifyOtp({email:pendingEmail,token:code,type:'signup'});
+  if(r.error){showVMsg('error','Code rejected: '+r.error.message);return;}
+  try{await ensureProfile(r.data.user);}catch(e){showVMsg('error','Profile error: '+e.message);return;}
+  showVMsg('success','Email verified! Opening your Developer Hub...');
+  setTimeout(function(){location.href='/onegames-platform/dev/hub.html';},1200);
 });
-function startResendCooldown() {
-  var b = document.getElementById('resendBtn'); var left = 60;
-  b.disabled = true; b.textContent = 'Resend in ' + left + 's';
-  resendTimer = setInterval(function() {
-    left--;
-    if (left <= 0) { clearInterval(resendTimer); b.disabled = false; b.textContent = 'Resend code'; }
-    else b.textContent = 'Resend in ' + left + 's';
-  }, 1000);
-}
-function showVerify(email) {
-  pendingEmail = email;
-  document.getElementById('vEmail').textContent = email;
-  document.getElementById('verifyCard').style.display = 'block';
-  document.getElementById('regForm').style.display = 'none';
-  startResendCooldown();
-  window.scrollTo(0,0);
-}
-document.getElementById('resendBtn').addEventListener('click', async function() {
-  var m = document.getElementById('vmsg');
-  var r = await sb.auth.resend({ type: 'signup', email: pendingEmail, options: { emailRedirectTo: 'https://one1games.github.io/onegames-platform/dev/verify.html' } });
-  if (r.error) { m.className='msg error'; m.textContent = r.error.message; }
-  else { m.className='msg success'; m.textContent = 'New code sent. Check your inbox (and spam folder).'; startResendCooldown(); }
-});
-document.getElementById('verifyBtn').addEventListener('click', async function() {
-  var code = document.getElementById('code').value.trim();
-  var m = document.getElementById('vmsg');
-  if (!code) { m.className='msg error'; m.textContent='Enter the verification code.'; return; }
-  var r = await sb.auth.verifyOtp({ email: pendingEmail, token: code, type: 'signup' });
-  if (r.error) { m.className='msg error'; m.textContent = 'Code rejected: ' + r.error.message; return; }
-  try { await ensureProfile(r.data.user); } catch (e) { m.className='msg error'; m.textContent='Profile error: '+e.message; return; }
-  m.className='msg success'; m.textContent='Email verified! Redirecting to dashboard...';
-  setTimeout(function(){ location.href='/onegames-platform/dev/dashboard.html'; }, 1200);
-});
-document.getElementById('regForm').addEventListener('submit', async function(e) {
+document.getElementById('regForm').addEventListener('submit',async function(e){
   e.preventDefault();
-  var username = document.getElementById('username').value.trim();
-  var email = document.getElementById('email').value.trim();
-  var pw = document.getElementById('password').value;
-  var cf = document.getElementById('confirm').value;
-  if (!/^[A-Za-z0-9_-]{3,24}$/.test(username)) { showMsg('error','Username must be 3-24 letters, numbers, _ or -.'); return; }
-  if (!pwdOk(pw)) { showMsg('error','Password must be at least 8 characters with a mix of letters, numbers and symbols.'); return; }
-  if (pw !== cf) { showMsg('error','Passwords do not match.'); return; }
-  if (!document.getElementById('terms').checked) { showMsg('error','You must accept the Terms & Conditions.'); return; }
-  if (!document.getElementById('privacy').checked) { showMsg('error','You must accept the Privacy Policy.'); return; }
-  var btn = document.getElementById('regBtn'); btn.disabled = true; btn.textContent = 'Creating account...';
-  try {
-    var avail = await sb.from('profile_usernames').select('username').eq('username', username);
-    if (avail.error) throw avail.error;
-    if (avail.data && avail.data.length) { showMsg('error','That username is already taken.'); return; }
-    var r = await sb.auth.signUp({ email: email, password: pw, options: { data: { username: username }, emailRedirectTo: 'https://one1games.github.io/onegames-platform/dev/verify.html' } });
-    if (r.error) {
-      if (/already.*registered|already exists/i.test(r.error.message)) showMsg('error','An account with this email already exists. Try logging in.');
-      else showMsg('error', r.error.message);
-      return;
-    }
-    if (r.data.session && r.data.user) {
-      await ensureProfile(r.data.user);
-      showMsg('success','Account created! Redirecting...');
-      setTimeout(function(){ location.href='/onegames-platform/dev/dashboard.html'; }, 1000);
-      return;
-    }
+  var username=document.getElementById('username').value.trim();
+  var email=document.getElementById('email').value.trim();
+  var pw=document.getElementById('password').value;
+  var cf=document.getElementById('confirm').value;
+  if(!/^[A-Za-z0-9_-]{3,24}$/.test(username)){showMsg('error','Username must be 3-24 letters, numbers, _ or -.');return;}
+  if(!pwdOk(pw)){showMsg('error','Password must be at least 8 characters with a mix of letters, numbers and symbols.');return;}
+  if(pw!==cf){showMsg('error','Passwords do not match.');return;}
+  if(!document.getElementById('terms').checked){showMsg('error','You must accept the Terms & Conditions.');return;}
+  if(!document.getElementById('privacy').checked){showMsg('error','You must accept the Privacy Policy.');return;}
+  var btn=document.getElementById('regBtn');btn.disabled=true;btn.textContent='Creating account...';
+  try{
+    var avail=await sb.from('profile_usernames').select('username').eq('username',username);
+    if(avail.data&&avail.data.length){showMsg('error','That username is already taken.');return;}
+    var r=await sb.auth.signUp({email:email,password:pw,options:{data:{username:username,account_type:'developer'},emailRedirectTo:'https://one1games.github.io/onegames-platform/dev/verify.html'}});
+    if(r.error){showMsg('error',/already.*registered|already exists/i.test(r.error.message)?'An account with this email already exists. Try logging in.':r.error.message);return;}
+    if(r.data.session&&r.data.user){await ensureProfile(r.data.user);location.href='/onegames-platform/dev/hub.html';return;}
     showVerify(email);
-  } catch (err) { showMsg('error', err.message); }
-  finally { btn.disabled = false; btn.textContent = 'Create Account'; }
+  }catch(err){showMsg('error',err.message);}
+  finally{btn.disabled=false;btn.textContent='Create Developer Account';}
 });
-</script></body></html>
+</script>
+</body></html>

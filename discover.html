@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Discover — ONE GAMES</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; connect-src 'self' https://*.supabase.co wss://*.supabase.co; img-src 'self' data: https: blob:; style-src 'self' 'unsafe-inline'; frame-src 'self' blob:; object-src 'none'; base-uri 'self'">
+<link rel="stylesheet" href="/onegames-platform/assets/og.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
+<body>
+<header class="site"><div class="hc">
+<a class="brand" href="/onegames-platform/">ONE<span class="bolt">⚡</span>GAMES<small>BREAK OUT OF YOUR IMAGINATION</small></a>
+<nav class="main">
+<a href="/onegames-platform/">Home</a>
+<a class="active" href="/onegames-platform/discover.html">Discover</a>
+<a href="/onegames-platform/friends.html">Friends</a>
+<a href="/onegames-platform/dev/hub.html">Developer Hub</a>
+<a href="/onegames-platform/profile.html">Profile</a>
+</nav></div></header>
+
+<main class="wrap">
+<h1 class="page">Discover <span class="blue">Games</span></h1>
+<p class="small">Every published game on ONE GAMES. Log in to play.</p>
+
+<div class="toolbar" style="margin-top:1.2rem">
+<div class="grow group" style="margin:0"><label for="q">Search</label><input type="search" id="q" placeholder="Search titles and descriptions…"></div>
+<div class="group" style="margin:0"><label for="sort">Sort</label>
+<select id="sort"><option value="new">Newest first</option><option value="views">Most played</option><option value="az">A – Z</option></select></div>
+</div>
+<div class="chips" id="chips"><button class="chip active" data-cat="all">All</button></div>
+
+<div class="msg" id="msg"></div>
+<div class="game-grid" id="grid" aria-busy="true" style="margin-top:1rem">
+<div class="skl"><div class="bar med"></div><div class="bar"></div><div class="bar short"></div></div>
+<div class="skl"><div class="bar med"></div><div class="bar"></div><div class="bar short"></div></div>
+<div class="skl"><div class="bar med"></div><div class="bar"></div><div class="bar short"></div></div>
+<div class="skl"><div class="bar med"></div><div class="bar"></div><div class="bar short"></div></div>
+</div>
+<p class="small center" id="count" style="margin-top:1rem"></p>
+</main>
+<footer>ONE GAMES — Break Out Of Your Imagination<br><a href="/onegames-platform/legal/terms.html">Terms</a> · <a href="/onegames-platform/legal/privacy.html">Privacy</a></footer>
+
+<script>
+const SB_URL = 'https://coyzukmbqfcsehqqbqyh.supabase.co';
+const SB_KEY = 'sb_publishable_4VK-_NW-WwunhNJVsUVF4w_4BF77gFo';
+function makeSb(){var rem='1';try{rem=localStorage.getItem('onegames_remember')||'1';}catch(e){}var st=rem==='0'?window.sessionStorage:window.localStorage;return window.supabase.createClient(SB_URL,SB_KEY,{auth:{storage:st}});}
+var sb = makeSb();
+var allGames = [], activeCat = 'all';
+function showMsg(kind,text){var m=document.getElementById('msg');m.className='msg '+kind;m.textContent=text;}
+function card(g){
+  var a=document.createElement('a');a.className='game-card';a.href='/onegames-platform/game/play.html?id='+encodeURIComponent(g.game_id);
+  var h=document.createElement('h3');h.textContent=g.title||'Untitled';
+  var d=document.createElement('p');d.textContent=g.description||'';
+  var m=document.createElement('div');m.className='meta';m.textContent=(g.category||'general')+' · Views: '+(g.view_count||0);
+  a.appendChild(h);a.appendChild(d);a.appendChild(m);return a;
+}
+function render(){
+  var q=(document.getElementById('q').value||'').toLowerCase();
+  var sort=document.getElementById('sort').value;
+  var list=allGames.filter(function(g){
+    if(activeCat!=='all' && (g.category||'general')!==activeCat) return false;
+    if(q && (g.title+' '+(g.description||'')).toLowerCase().indexOf(q)===-1) return false;
+    return true;
+  });
+  if(sort==='views') list.sort(function(a,b){return (b.view_count||0)-(a.view_count||0);});
+  else if(sort==='az') list.sort(function(a,b){return String(a.title||'').localeCompare(String(b.title||''));});
+  else list.sort(function(a,b){return new Date(b.created_at)-new Date(a.created_at);});
+  var grid=document.getElementById('grid');grid.innerHTML='';grid.setAttribute('aria-busy','false');
+  if(!list.length){var d=document.createElement('div');d.className='empty';d.textContent='No games match. Try another search or category.';grid.appendChild(d);}
+  else list.forEach(function(g){grid.appendChild(card(g));});
+  document.getElementById('count').textContent=list.length+' game'+(list.length===1?'':'s');
+}
+async function load(){
+  var res=await sb.from('public_games').select('*').order('created_at',{ascending:false});
+  var grid=document.getElementById('grid');
+  if(res.error){grid.innerHTML='';var d=document.createElement('div');d.className='empty';d.textContent='Could not load games: '+res.error.message;grid.appendChild(d);return;}
+  allGames=res.data||[];
+  var cats={};allGames.forEach(function(g){cats[g.category||'general']=true;});
+  var chips=document.getElementById('chips');
+  Object.keys(cats).sort().forEach(function(c){
+    var b=document.createElement('button');b.className='chip';b.dataset.cat=c;b.textContent=c;
+    b.addEventListener('click',function(){activeCat=c;document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('active',x===b);});render();});
+    chips.appendChild(b);
+  });
+  render();
+}
+document.getElementById('q').addEventListener('input',render);
+document.getElementById('sort').addEventListener('change',render);
+load();
+setTimeout(function(){var g=document.getElementById('grid');if(g.getAttribute('aria-busy')==='true'){g.innerHTML='';var d=document.createElement('div');d.className='empty';d.textContent='Loading is taking long. Check your connection and reload.';g.appendChild(d);}},12000);
+</script>
+</body></html>

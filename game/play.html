@@ -31,7 +31,7 @@
 </div>
 </div></div>
 
-<div id="wrap"><div style="padding:3rem;text-align:center;color:var(--accent)" id="loading">Loading game...</div>
+<div id="wrap"><button id="exitFs" class="btn btn-sm btn-ghost" type="button" aria-label="Exit player" style="display:none;position:absolute;top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));z-index:5">✕ Exit</button><div style="padding:3rem;text-align:center;color:var(--accent)" id="loading">Loading game...</div>
 <iframe id="frame" sandbox="allow-scripts allow-modals allow-pointer-lock" style="display:none;width:100%;height:calc(100vh - 52px);border:none;background:#000"></iframe></div>
 <div id="err" style="display:none;padding:3rem;text-align:center"></div>
 
@@ -159,22 +159,94 @@ function showLoginRequired(){
   e.textContent='';e.appendChild(h);e.appendChild(p);e.appendChild(a);
   document.getElementById('gtitle').textContent='Login required';
 }
+/* ---- Immersive stage: automatic fullscreen (wrapper element) with expanded fallback ---- */
+var stageActive=false, stageInHistory=false;
+function tryLandscape(){
+  try{
+    if(!(document.fullscreenElement||document.webkitFullscreenElement))return;
+    if(!window.matchMedia||!window.matchMedia('(orientation: portrait)').matches)return;
+    if(screen.orientation&&typeof screen.orientation.lock==='function'){
+      var p=screen.orientation.lock('landscape');if(p&&p.catch)p.catch(function(){});
+    }
+  }catch(e){}
+}
+function expandFallback(){document.body.classList.add('stage-expanded');}
+function fsElement(){return document.fullscreenElement||document.webkitFullscreenElement||null;}
+function teardownStage(){
+  if(!stageActive){document.body.classList.remove('stage-expanded');return;}
+  stageActive=false;
+  try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(e){}
+  if(fsElement()){
+    try{var p=document.exitFullscreen?document.exitFullscreen():document.webkitExitFullscreen();if(p&&p.catch)p.catch(function(){});}catch(e){}
+  }
+  document.body.classList.remove('stage-expanded');
+  document.getElementById('exitFs').style.display='none';
+  if(stageInHistory){stageInHistory=false;try{history.back();}catch(e){}}
+}
+function leaveStageToDetail(){
+  if(!stageActive)return;
+  teardownStage();
+  var f=document.getElementById('frame');f.style.display='none';f.removeAttribute('srcdoc');
+  document.getElementById('wrap').style.display='none';
+  document.getElementById('loading').style.display='';
+  document.getElementById('detail').style.display='block';
+  var btn=document.getElementById('playBtn');btn.disabled=false;btn.textContent='▶ Play Now';
+  window.scrollTo(0,0);
+}
+function enterStage(){
+  stageActive=true;
+  document.getElementById('exitFs').style.display='';
+  try{history.pushState({ogStage:true},document.title,location.href);stageInHistory=true;}catch(e){}
+  var el=document.getElementById('wrap');
+  var req=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(!req){expandFallback();return;}
+  try{
+    var p=req.call(el,{navigationUI:'hide'});
+    if(p&&p.then)p.then(function(){tryLandscape();}).catch(function(){
+      try{var p2=req.call(el);if(p2&&p2.then)p2.then(function(){tryLandscape();}).catch(function(){expandFallback();});}catch(e){expandFallback();}
+    });
+  }catch(e){
+    try{var p3=req.call(el);if(p3&&p3.catch)p3.catch(function(){expandFallback();});}catch(e2){expandFallback();}
+  }
+  setTimeout(function(){
+    if(stageActive&&!fsElement()&&!document.body.classList.contains('stage-expanded'))expandFallback();
+  },600);
+}
+function onFsChange(){
+  if(fsElement()===document.getElementById('wrap')){
+    document.body.classList.remove('stage-expanded');
+    document.getElementById('exitFs').style.display='';
+    tryLandscape();
+  }else if(stageActive){
+    leaveStageToDetail();
+  }
+}
+document.addEventListener('fullscreenchange',onFsChange);
+document.addEventListener('webkitfullscreenchange',onFsChange);
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&stageActive&&!fsElement())leaveStageToDetail();
+});
+window.addEventListener('popstate',function(){
+  if(stageInHistory&&stageActive){stageInHistory=false;leaveStageToDetail();}
+});
+document.getElementById('exitFs').addEventListener('click',leaveStageToDetail);
 async function startGame(){
   var game=currentGame; if(!game) return;
   var btn=document.getElementById('playBtn');btn.disabled=true;btn.textContent='Loading game…';
+  document.getElementById('detail').style.display='none';
+  document.getElementById('wrap').style.display='block';
+  enterStage();
   try{
     var dl=await sb.storage.from('game-files').download(game.storage_path);
     if(dl.error) throw dl.error;
     var text=await dl.data.text();
-    document.getElementById('detail').style.display='none';
-    document.getElementById('wrap').style.display='block';
     document.getElementById('loading').style.display='none';
     var frame=document.getElementById('frame');
     frame.style.display='block';
     frame.removeAttribute('src');
     frame.srcdoc=text;
     sb.rpc('increment_view',{p_game_id:game.game_id}).then(function(){},function(){});
-  }catch(err){showError('Failed to download game file: '+err.message);}
+  }catch(err){teardownStage();showError('Failed to download game file: '+err.message);}
 }
 async function load(){
   var id=new URLSearchParams(location.search).get('id');

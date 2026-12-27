@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ONE GAMES — Login</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://unpkg.com https://cdn.jsdelivr.net; img-src 'self' data: https: blob:; font-src 'self' data: https:; media-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://unpkg.com https://cdn.jsdelivr.net; frame-src 'self' blob:; object-src 'none'; base-uri 'self'">
-<link rel="stylesheet" href="/onegames-platform/assets/og.css">
+<link rel="stylesheet" href="../assets/og.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
 <body>
-<header class="site"><div class="hc"><a class="brand" href="/onegames-platform/">ONE<span class="bolt">⚡</span>GAMES<small>BREAK OUT OF YOUR IMAGINATION</small></a><nav class="main"><a href="/onegames-platform/">Home</a><a href="/onegames-platform/discover.html">Discover</a><a href="/onegames-platform/friends.html">Friends</a><a href="/onegames-platform/dev/hub.html">Developer Hub</a><a href="/onegames-platform/profile.html" class="active">Profile</a></nav><form class="topsearch" action="/onegames-platform/discover.html" method="get"><input type="search" name="q" placeholder="Search games…" aria-label="Search games"><button class="btn btn-sm" type="submit">Search</button></form></div></header>
+<header class="site"><div class="hc"><a class="brand" href="../">ONE<span class="bolt">⚡</span>GAMES<small>BREAK OUT OF YOUR IMAGINATION</small></a><nav class="main"><a href="../">Home</a><a href="../discover.html">Discover</a><a href="../friends.html">Friends</a><a href="../dev/hub.html">Developer Hub</a><a href="../profile.html" class="active">Profile</a></nav><form class="topsearch" action="../discover.html" method="get"><input type="search" name="q" placeholder="Search games…" aria-label="Search games"><button class="btn btn-sm" type="submit">Search</button></form></div></header>
 <main class="wrap narrow"><h1 class="page">Developer <span class="blue">Login</span></h1><div class="card">
 <div class="msg" id="msg"></div>
 <form id="loginForm">
@@ -17,10 +17,10 @@
 <div id="verifyPrompt" style="display:none;margin-top:1rem">
 <p class="small">Your email is not verified yet.</p>
 <button class="btn btn-ghost" id="goVerify" type="button">Verify my email</button></div>
-<p class="small" style="margin-top:1rem"><a href="/onegames-platform/dev/forgot-password.html">Forgot password?</a></p>
-<p class="small">New to ONE GAMES? <a href="/onegames-platform/register.html">Register as a Player</a> · <a href="/onegames-platform/dev/register.html">Register as a Developer</a></p>
+<p class="small" style="margin-top:1rem"><a href="../dev/forgot-password.html">Forgot password?</a></p>
+<p class="small">New to ONE GAMES? <a href="../register.html">Register as a Player</a> · <a href="../dev/register.html">Register as a Developer</a></p>
 </div></main>
-<footer>ONE GAMES — Break Out Of Your Imagination<br><a href="/onegames-platform/legal/terms.html">Terms</a> · <a href="/onegames-platform/legal/privacy.html">Privacy</a></footer>
+<footer>ONE GAMES — Break Out Of Your Imagination<br><a href="../legal/terms.html">Terms</a> · <a href="../legal/privacy.html">Privacy</a></footer>
 <script>
 
 const SB_URL = 'https://coyzukmbqfcsehqqbqyh.supabase.co';
@@ -63,18 +63,18 @@ document.getElementById('loginForm').addEventListener('submit',async function(e)
       if(/not confirmed|email.*confirm/i.test(r.error.message)){
         showMsg('error','Please verify your email before logging in.');
         document.getElementById('verifyPrompt').style.display='block';
-        document.getElementById('goVerify').onclick=function(){location.href='/onegames-platform/dev/verify.html?email='+encodeURIComponent(email);};
+        document.getElementById('goVerify').onclick=function(){location.href='../dev/verify.html?email='+encodeURIComponent(email);};
       }else showMsg('error','Invalid email or password.');
       return;
     }
     var prof=await client.from('profiles').select('is_active,account_type').eq('id',r.data.user.id).maybeSingle();
     if(prof.data&&prof.data.is_active===false){await client.auth.signOut();showMsg('error','This account has been disabled. Contact the platform operator.');return;}
     showMsg('success','Logged in! Redirecting...');
-    var dest=(prof.data&&prof.data.account_type==='developer')?'/onegames-platform/dev/hub.html':'/onegames-platform/profile.html';
+    var dest=(prof.data&&prof.data.account_type==='developer')?'../dev/hub.html':'../profile.html';
     setTimeout(function(){location.href=dest;},900);
   }catch(err){showMsg('error',err.message);}
   finally{btn.disabled=false;btn.textContent='Login';}
 });
 </script>
-<nav class="bottomnav" aria-label="Primary"><a href="/onegames-platform/"><span class="ic">⌂</span><span>Home</span></a><a href="/onegames-platform/discover.html"><span class="ic">◎</span><span>Discover</span></a><a href="/onegames-platform/friends.html"><span class="ic">☺</span><span>Friends</span></a><a href="/onegames-platform/dev/hub.html"><span class="ic">⚒</span><span>Hub</span></a><a href="/onegames-platform/profile.html" class="active"><span class="ic">◉</span><span>Profile</span></a></nav>
+<nav class="bottomnav" aria-label="Primary"><a href="../"><span class="ic">⌂</span><span>Home</span></a><a href="../discover.html"><span class="ic">◎</span><span>Discover</span></a><a href="../friends.html"><span class="ic">☺</span><span>Friends</span></a><a href="../dev/hub.html"><span class="ic">⚒</span><span>Hub</span></a><a href="../profile.html" class="active"><span class="ic">◉</span><span>Profile</span></a></nav>
 </body></html>

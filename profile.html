@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Profile — ONE GAMES</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; connect-src 'self' https://*.supabase.co wss://*.supabase.co; img-src 'self' data: https: blob:; style-src 'self' 'unsafe-inline'; frame-src 'self' blob:; object-src 'none'; base-uri 'self'">
-<link rel="stylesheet" href="/onegames-platform/assets/og.css">
+<link rel="stylesheet" href="./assets/og.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
 <body>
 <header class="site"><div class="hc">
-<a class="brand" href="/onegames-platform/">ONE<span class="bolt">⚡</span>GAMES<small>BREAK OUT OF YOUR IMAGINATION</small></a>
+<a class="brand" href="./">ONE<span class="bolt">⚡</span>GAMES<small>BREAK OUT OF YOUR IMAGINATION</small></a>
 <nav class="main">
-<a href="/onegames-platform/">Home</a>
-<a href="/onegames-platform/discover.html">Discover</a>
-<a href="/onegames-platform/friends.html">Friends</a>
-<a href="/onegames-platform/dev/hub.html">Developer Hub</a>
-<a class="active" href="/onegames-platform/profile.html">Profile</a>
-</nav><form class="topsearch" action="/onegames-platform/discover.html" method="get"><input type="search" name="q" placeholder="Search games…" aria-label="Search games"><button class="btn btn-sm" type="submit">Search</button></form></div></header>
+<a href="./">Home</a>
+<a href="./discover.html">Discover</a>
+<a href="./friends.html">Friends</a>
+<a href="./dev/hub.html">Developer Hub</a>
+<a class="active" href="./profile.html">Profile</a>
+</nav><form class="topsearch" action="./discover.html" method="get"><input type="search" name="q" placeholder="Search games…" aria-label="Search games"><button class="btn btn-sm" type="submit">Search</button></form></div></header>
 
 <main class="wrap narrow">
 <h1 class="page">My <span class="blue">Profile</span></h1>
@@ -47,11 +47,11 @@
 <p class="small">Email verified: <strong id="verified" style="color:var(--ink)">…</strong></p>
 <p class="small" style="margin:.4rem 0 1rem">Password changes use the secure recovery flow (one successful reset per 7 days).</p>
 <div style="display:flex;gap:.6rem;flex-wrap:wrap">
-<a class="btn btn-ghost btn-sm" href="/onegames-platform/dev/forgot-password.html">Reset password</a>
-<a class="btn btn-danger btn-sm" href="/onegames-platform/dev/logout.html">Log out</a>
+<a class="btn btn-ghost btn-sm" href="./dev/forgot-password.html">Reset password</a>
+<a class="btn btn-danger btn-sm" href="./dev/logout.html">Log out</a>
 </div></div>
 </main>
-<footer>ONE GAMES — Break Out Of Your Imagination<br><a href="/onegames-platform/legal/terms.html">Terms</a> · <a href="/onegames-platform/legal/privacy.html">Privacy</a></footer>
+<footer>ONE GAMES — Break Out Of Your Imagination<br><a href="./legal/terms.html">Terms</a> · <a href="./legal/privacy.html">Privacy</a></footer>
 
 <script>
 const SB_URL = 'https://coyzukmbqfcsehqqbqyh.supabase.co';
@@ -76,7 +76,7 @@ async function ensureProfile(user){
 }
 async function init(){
   var u=await sb.auth.getUser();
-  if(!u.data||!u.data.user){location.href='/onegames-platform/dev/login.html';return;}
+  if(!u.data||!u.data.user){location.href='./dev/login.html';return;}
   var user=u.data.user;
   var prof;
   try{prof=await ensureProfile(user);}catch(e){showMsg('error','Profile error: '+e.message);return;}
@@ -94,7 +94,7 @@ async function init(){
   document.getElementById('stat-friends').textContent=(f.data||[]).length;
   var cta=document.getElementById('dev-cta');
   if(prof.account_type==='developer'){
-    var a=document.createElement('a');a.className='btn';a.href='/onegames-platform/dev/hub.html';a.textContent='Open Developer Hub';cta.appendChild(a);
+    var a=document.createElement('a');a.className='btn';a.href='./dev/hub.html';a.textContent='Open Developer Hub';cta.appendChild(a);
   }else{
     var p=document.createElement('p');p.className='small';p.style.marginBottom='.6rem';
     p.textContent='You are a Player. Upgrade to Developer to upload and publish your own games (verified email required).';
@@ -104,7 +104,7 @@ async function init(){
       var up=await sb.from('profiles').update({account_type:'developer'}).eq('id',user.id);
       if(up.error){showMsg('error',up.error.message);return;}
       showMsg('success','You are now a Developer! Redirecting to your hub...');
-      setTimeout(function(){location.href='/onegames-platform/dev/hub.html';},1200);
+      setTimeout(function(){location.href='./dev/hub.html';},1200);
     });
     cta.appendChild(p);cta.appendChild(b);
   }
@@ -118,5 +118,5 @@ async function init(){
 }
 init();
 </script>
-<nav class="bottomnav" aria-label="Primary"><a href="/onegames-platform/"><span class="ic">⌂</span><span>Home</span></a><a href="/onegames-platform/discover.html"><span class="ic">◎</span><span>Discover</span></a><a href="/onegames-platform/friends.html"><span class="ic">☺</span><span>Friends</span></a><a href="/onegames-platform/dev/hub.html"><span class="ic">⚒</span><span>Hub</span></a><a href="/onegames-platform/profile.html" class="active"><span class="ic">◉</span><span>Profile</span></a></nav>
+<nav class="bottomnav" aria-label="Primary"><a href="./"><span class="ic">⌂</span><span>Home</span></a><a href="./discover.html"><span class="ic">◎</span><span>Discover</span></a><a href="./friends.html"><span class="ic">☺</span><span>Friends</span></a><a href="./dev/hub.html"><span class="ic">⚒</span><span>Hub</span></a><a href="./profile.html" class="active"><span class="ic">◉</span><span>Profile</span></a></nav>
 </body></html>

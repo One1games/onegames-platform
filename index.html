@@ -1,31 +1,31 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ONE GAMES — Break Out Of Your Imagination</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; connect-src 'self' https://*.supabase.co wss://*.supabase.co; img-src 'self' data: https: blob:; style-src 'self' 'unsafe-inline'; frame-src 'self' blob:; object-src 'none'; base-uri 'self'">
-<link rel="stylesheet" href="/onegames-platform/assets/og.css">
+<link rel="stylesheet" href="./assets/og.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
 <body>
 <header class="site"><div class="hc">
-<a class="brand" href="/onegames-platform/">ONE<span class="bolt">⚡</span>GAMES<small>BREAK OUT OF YOUR IMAGINATION</small></a>
+<a class="brand" href="./">ONE<span class="bolt">⚡</span>GAMES<small>BREAK OUT OF YOUR IMAGINATION</small></a>
 <nav class="main">
-<a class="active" href="/onegames-platform/">Home</a>
-<a href="/onegames-platform/discover.html">Discover</a>
-<a href="/onegames-platform/friends.html">Friends</a>
-<a href="/onegames-platform/dev/hub.html">Developer Hub</a>
-<a href="/onegames-platform/profile.html">Profile</a>
-</nav><form class="topsearch" action="/onegames-platform/discover.html" method="get"><input type="search" name="q" placeholder="Search games…" aria-label="Search games"><button class="btn btn-sm" type="submit">Search</button></form></div></header>
+<a class="active" href="./">Home</a>
+<a href="./discover.html">Discover</a>
+<a href="./friends.html">Friends</a>
+<a href="./dev/hub.html">Developer Hub</a>
+<a href="./profile.html">Profile</a>
+</nav><form class="topsearch" action="./discover.html" method="get"><input type="search" name="q" placeholder="Search games…" aria-label="Search games"><button class="btn btn-sm" type="submit">Search</button></form></div></header>
 
 <section class="hero"><div class="wrap">
 <div class="kicker">Independent Game Platform</div>
 <h1>Break out of<br>your <span class="blue">imagination</span></h1>
 <p>ONE GAMES is where independent developers publish and players discover HTML games — instantly in the browser, on any device.</p>
 <div class="hero-cta">
-<a class="btn" href="/onegames-platform/discover.html">Discover Games</a>
-<a class="btn btn-ghost" href="/onegames-platform/dev/register.html">Publish Your Game</a>
+<a class="btn" href="./discover.html">Discover Games</a>
+<a class="btn btn-ghost" href="./dev/register.html">Publish Your Game</a>
 </div></div></section>
 
 <main class="wrap">
 <section class="section">
-<div class="section-head"><h2>Featured Games</h2><a href="/onegames-platform/discover.html">View all →</a></div>
+<div class="section-head"><h2>Featured Games</h2><a href="./discover.html">View all →</a></div>
 <div class="game-grid hrow" id="featured-grid" aria-busy="true">
 <div class="skl"><div class="bar med"></div><div class="bar"></div><div class="bar short"></div></div>
 <div class="skl"><div class="bar med"></div><div class="bar"></div><div class="bar short"></div></div>
@@ -49,7 +49,7 @@
 <div class="card">
 <h3 style="font-family:var(--font);letter-spacing:.08em">FPS HUMANOID HAS LANDED</h3>
 <p class="small" style="margin:.5rem 0 1rem">Our first launch game is live. Log in, hit Play, and step into the arena — WASD to move, Space to jump, mouse to look around. More independent games from our first developers are on the way.</p>
-<a class="btn btn-sm" href="/onegames-platform/game/play.html?id=game_c050f58633c4">Play FPS Humanoid</a>
+<a class="btn btn-sm" href="./game/play.html?id=game_c050f58633c4">Play FPS Humanoid</a>
 </div></section>
 
 <section class="section" style="padding-top:0">
@@ -60,14 +60,14 @@
 <section class="section" style="padding-top:0">
 <div class="section-head"><h2>Jump In</h2></div>
 <div class="game-grid">
-<a class="game-card" href="/onegames-platform/discover.html"><h3>Discover</h3><p>Search, filter and sort every published game.</p><span class="meta">Browse the catalogue →</span></a>
-<a class="game-card" href="/onegames-platform/friends.html"><h3>Friends</h3><p>Find players, send requests, build your circle.</p><span class="meta">Open Friends →</span></a>
-<a class="game-card" href="/onegames-platform/dev/hub.html"><h3>Developer Hub</h3><p>Upload, publish and manage your own games.</p><span class="meta">Open Hub →</span></a>
+<a class="game-card" href="./discover.html"><h3>Discover</h3><p>Search, filter and sort every published game.</p><span class="meta">Browse the catalogue →</span></a>
+<a class="game-card" href="./friends.html"><h3>Friends</h3><p>Find players, send requests, build your circle.</p><span class="meta">Open Friends →</span></a>
+<a class="game-card" href="./dev/hub.html"><h3>Developer Hub</h3><p>Upload, publish and manage your own games.</p><span class="meta">Open Hub →</span></a>
 </div></section>
 </main>
 
 <footer>ONE GAMES — Break Out Of Your Imagination<br>
-<a href="/onegames-platform/legal/terms.html">Terms</a> · <a href="/onegames-platform/legal/privacy.html">Privacy</a> · <a href="/onegames-platform/dev/login.html">Login</a></footer>
+<a href="./legal/terms.html">Terms</a> · <a href="./legal/privacy.html">Privacy</a> · <a href="./dev/login.html">Login</a></footer>
 
 <script>
 const SB_URL = 'https://coyzukmbqfcsehqqbqyh.supabase.co';
@@ -76,7 +76,7 @@ function makeSb(){var rem='1';try{rem=localStorage.getItem('onegames_remember')|
 var sb = makeSb();
 function skelClear(id){document.getElementById(id).innerHTML='';document.getElementById(id).setAttribute('aria-busy','false');}
 function card(g){
-  var a=document.createElement('a');a.className='game-card';a.href='/onegames-platform/game/play.html?id='+encodeURIComponent(g.game_id);
+  var a=document.createElement('a');a.className='game-card';a.href='./game/play.html?id='+encodeURIComponent(g.game_id);
   var h=document.createElement('h3');h.textContent=g.title||'Untitled';
   var d=document.createElement('p');d.textContent=g.description||'';
   var m=document.createElement('div');m.className='meta';m.textContent=(g.category||'general')+' · Views: '+(g.view_count||0)+(g.multiplayer_enabled?' · Multiplayer':'');
@@ -109,5 +109,5 @@ async function load(){
 load();
 setTimeout(function(){['featured-grid'].forEach(function(id){var g=document.getElementById(id);if(g&&g.getAttribute('aria-busy')==='true'){g.innerHTML='';var d=document.createElement('div');d.className='empty';d.textContent='Loading is taking long. Check your connection and reload.';g.appendChild(d);}});},12000);
 </script>
-<nav class="bottomnav" aria-label="Primary"><a href="/onegames-platform/" class="active"><span class="ic">⌂</span><span>Home</span></a><a href="/onegames-platform/discover.html"><span class="ic">◎</span><span>Discover</span></a><a href="/onegames-platform/friends.html"><span class="ic">☺</span><span>Friends</span></a><a href="/onegames-platform/dev/hub.html"><span class="ic">⚒</span><span>Hub</span></a><a href="/onegames-platform/profile.html"><span class="ic">◉</span><span>Profile</span></a></nav>
+<nav class="bottomnav" aria-label="Primary"><a href="./" class="active"><span class="ic">⌂</span><span>Home</span></a><a href="./discover.html"><span class="ic">◎</span><span>Discover</span></a><a href="./friends.html"><span class="ic">☺</span><span>Friends</span></a><a href="./dev/hub.html"><span class="ic">⚒</span><span>Hub</span></a><a href="./profile.html"><span class="ic">◉</span><span>Profile</span></a></nav>
 </body></html>

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ONE GAMES — Play</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://unpkg.com https://cdn.jsdelivr.net; img-src 'self' data: https: blob:; font-src 'self' data: https:; media-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; worker-src 'self' blob: https://unpkg.com https://cdn.jsdelivr.net; frame-src 'self' blob:; object-src 'none'; base-uri 'self'">
-<link rel="stylesheet" href="/onegames-platform/assets/og.css">
+<link rel="stylesheet" href="../assets/og.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
 <body>
-<div class="player-bar"><a href="/onegames-platform/" style="color:var(--accent);text-decoration:none;font-family:var(--font);font-weight:800;letter-spacing:.12em">&larr; ONE GAMES</a><span id="gtitle">Loading...</span></div>
+<div class="player-bar"><a href="../" style="color:var(--accent);text-decoration:none;font-family:var(--font);font-weight:800;letter-spacing:.12em">&larr; ONE GAMES</a><span id="gtitle">Loading...</span></div>
 
 <div id="detail" style="display:none">
 <div class="wrap">
@@ -155,7 +155,7 @@ function showLoginRequired(){
   var e=document.getElementById('err');e.style.display='block';
   var h=document.createElement('h2');h.style.color='var(--accent)';h.textContent='Login required to play';
   var p=document.createElement('p');p.textContent='ONE GAMES games are for signed-in players. Log in (or create a free player account) to play.';
-  var a=document.createElement('a');a.className='btn';a.href='/onegames-platform/dev/login.html';a.textContent='Login to Play';a.style.display='inline-block';a.style.marginTop='1rem';
+  var a=document.createElement('a');a.className='btn';a.href='../dev/login.html';a.textContent='Login to Play';a.style.display='inline-block';a.style.marginTop='1rem';
   e.textContent='';e.appendChild(h);e.appendChild(p);e.appendChild(a);
   document.getElementById('gtitle').textContent='Login required';
 }

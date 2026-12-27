@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Join ONE GAMES — Player Registration</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; connect-src 'self' https://*.supabase.co wss://*.supabase.co; img-src 'self' data: https: blob:; style-src 'self' 'unsafe-inline'; frame-src 'self' blob:; object-src 'none'; base-uri 'self'">
-<link rel="stylesheet" href="/onegames-platform/assets/og.css">
+<link rel="stylesheet" href="./assets/og.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
 <body>
 <header class="site"><div class="hc">
-<a class="brand" href="/onegames-platform/">ONE<span class="bolt">⚡</span>GAMES<small>BREAK OUT OF YOUR IMAGINATION</small></a>
+<a class="brand" href="./">ONE<span class="bolt">⚡</span>GAMES<small>BREAK OUT OF YOUR IMAGINATION</small></a>
 <nav class="main">
-<a href="/onegames-platform/">Home</a><a href="/onegames-platform/discover.html">Discover</a><a href="/onegames-platform/friends.html">Friends</a><a href="/onegames-platform/dev/hub.html">Developer Hub</a><a href="/onegames-platform/profile.html">Profile</a>
-</nav><form class="topsearch" action="/onegames-platform/discover.html" method="get"><input type="search" name="q" placeholder="Search games…" aria-label="Search games"><button class="btn btn-sm" type="submit">Search</button></form></div></header>
+<a href="./">Home</a><a href="./discover.html">Discover</a><a href="./friends.html">Friends</a><a href="./dev/hub.html">Developer Hub</a><a href="./profile.html">Profile</a>
+</nav><form class="topsearch" action="./discover.html" method="get"><input type="search" name="q" placeholder="Search games…" aria-label="Search games"><button class="btn btn-sm" type="submit">Search</button></form></div></header>
 
 <main class="wrap narrow">
 <h1 class="page">Join as a <span class="blue">Player</span></h1>
-<p class="small">Create your player account to play games and add friends. Want to publish your own games instead? <a href="/onegames-platform/dev/register.html">Register as a Developer</a>.</p>
+<p class="small">Create your player account to play games and add friends. Want to publish your own games instead? <a href="./dev/register.html">Register as a Developer</a>.</p>
 <div class="card" style="margin-top:1.2rem">
 <div class="msg" id="msg"></div>
 <form id="regForm">
@@ -23,11 +23,11 @@
 <div class="strength" id="strength"></div></div>
 <div class="group"><label for="confirm">Confirm password</label>
 <div class="row"><input type="password" id="confirm" autocomplete="new-password" required><button type="button" class="eye" id="eye2">show</button></div></div>
-<div class="group"><label><input type="checkbox" id="terms"> I accept the <a href="/onegames-platform/legal/terms.html" target="_blank">Terms &amp; Conditions</a></label></div>
-<div class="group"><label><input type="checkbox" id="privacy"> I accept the <a href="/onegames-platform/legal/privacy.html" target="_blank">Privacy Policy</a></label></div>
+<div class="group"><label><input type="checkbox" id="terms"> I accept the <a href="./legal/terms.html" target="_blank">Terms &amp; Conditions</a></label></div>
+<div class="group"><label><input type="checkbox" id="privacy"> I accept the <a href="./legal/privacy.html" target="_blank">Privacy Policy</a></label></div>
 <button class="btn" id="regBtn" type="submit" style="width:100%">Create Player Account</button>
 </form>
-<p class="small center" style="margin-top:1rem">Already have an account? <a href="/onegames-platform/dev/login.html">Log in</a></p>
+<p class="small center" style="margin-top:1rem">Already have an account? <a href="./dev/login.html">Log in</a></p>
 </div>
 
 <div class="card" id="verifyCard" style="display:none;margin-top:1rem">
@@ -39,7 +39,7 @@
 <button class="btn btn-ghost" id="resendBtn" type="button" style="width:100%;margin-top:.6rem">Resend code</button>
 </div>
 </main>
-<footer>ONE GAMES — Break Out Of Your Imagination<br><a href="/onegames-platform/legal/terms.html">Terms</a> · <a href="/onegames-platform/legal/privacy.html">Privacy</a></footer>
+<footer>ONE GAMES — Break Out Of Your Imagination<br><a href="./legal/terms.html">Terms</a> · <a href="./legal/privacy.html">Privacy</a></footer>
 
 <script>
 const SB_URL = 'https://coyzukmbqfcsehqqbqyh.supabase.co';
@@ -82,7 +82,7 @@ document.getElementById('verifyBtn').addEventListener('click',async function(){
   if(r.error){showVMsg('error','Code rejected: '+r.error.message);return;}
   try{await ensureProfile(r.data.user);}catch(e){showVMsg('error','Profile error: '+e.message);return;}
   showVMsg('success','Email verified! Welcome to ONE GAMES.');
-  setTimeout(function(){location.href='/onegames-platform/profile.html';},1200);
+  setTimeout(function(){location.href='./profile.html';},1200);
 });
 document.getElementById('regForm').addEventListener('submit',async function(e){
   e.preventDefault();
@@ -101,11 +101,11 @@ document.getElementById('regForm').addEventListener('submit',async function(e){
     if(avail.data&&avail.data.length){showMsg('error','That username is already taken.');return;}
     var r=await sb.auth.signUp({email:email,password:pw,options:{data:{username:username,account_type:'player'},emailRedirectTo:'https://one1games.github.io/onegames-platform/dev/verify.html'}});
     if(r.error){showMsg('error',/already.*registered|already exists/i.test(r.error.message)?'An account with this email already exists. Try logging in.':r.error.message);return;}
-    if(r.data.session&&r.data.user){await ensureProfile(r.data.user);location.href='/onegames-platform/profile.html';return;}
+    if(r.data.session&&r.data.user){await ensureProfile(r.data.user);location.href='./profile.html';return;}
     showVerify(email);
   }catch(err){showMsg('error',err.message);}
   finally{btn.disabled=false;btn.textContent='Create Player Account';}
 });
 </script>
-<nav class="bottomnav" aria-label="Primary"><a href="/onegames-platform/"><span class="ic">⌂</span><span>Home</span></a><a href="/onegames-platform/discover.html"><span class="ic">◎</span><span>Discover</span></a><a href="/onegames-platform/friends.html"><span class="ic">☺</span><span>Friends</span></a><a href="/onegames-platform/dev/hub.html"><span class="ic">⚒</span><span>Hub</span></a><a href="/onegames-platform/profile.html" class="active"><span class="ic">◉</span><span>Profile</span></a></nav>
+<nav class="bottomnav" aria-label="Primary"><a href="./"><span class="ic">⌂</span><span>Home</span></a><a href="./discover.html"><span class="ic">◎</span><span>Discover</span></a><a href="./friends.html"><span class="ic">☺</span><span>Friends</span></a><a href="./dev/hub.html"><span class="ic">⚒</span><span>Hub</span></a><a href="./profile.html" class="active"><span class="ic">◉</span><span>Profile</span></a></nav>
 </body></html>

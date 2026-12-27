@@ -128,6 +128,7 @@ function card(g){
   var h=document.createElement('h3');h.textContent=g.title||'Untitled';
   var d=document.createElement('p');d.textContent=g.description||'';
   var m=document.createElement('div');m.className='meta';m.textContent=(g.category||'general')+' · Views: '+(g.view_count||0)+(g.multiplayer_enabled?' · Multiplayer':'');
+  if(g.thumbnail_path){var im=document.createElement('img');im.className='game-thumb';im.alt='';im.loading='lazy';im.src=SB_URL+'/storage/v1/object/public/thumbnails/'+g.thumbnail_path;a.appendChild(im);}
   a.appendChild(h);a.appendChild(d);a.appendChild(m);return a;
 }
 function emptyState(el,text){el.innerHTML='';var d=document.createElement('div');d.className='empty';d.textContent=text;el.appendChild(d);}

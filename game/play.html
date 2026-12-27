@@ -10,6 +10,7 @@
 <div class="wrap">
 <div class="cover-panel">
 <div class="boltmark">⚡</div>
+<img id="d-thumb" class="detail-thumb" alt="" style="display:none">
 <h1 id="d-title">Game</h1>
 <p class="small" id="d-dev" style="margin:.4rem 0"></p>
 <p id="d-desc" style="color:var(--muted);line-height:1.55;margin:.8rem 0 1.2rem"></p>
@@ -265,6 +266,7 @@ async function load(){
   document.getElementById('d-title').textContent=game.title;
   document.getElementById('d-desc').textContent=game.description||'';
   document.getElementById('d-meta').textContent=(game.category||'general')+' · Views: '+(game.view_count||0);
+  if(game.thumbnail_path){var th=document.getElementById('d-thumb');th.src=SB_URL+'/storage/v1/object/public/thumbnails/'+game.thumbnail_path;th.style.display='block';}
   var devEl=document.getElementById('d-dev');
   devEl.textContent='by Independent Developer';
   if(game.developer_id){

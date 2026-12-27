@@ -47,7 +47,7 @@ function card(g){
   var a=document.createElement('a');a.className='game-card';a.href='/onegames-platform/game/play.html?id='+encodeURIComponent(g.game_id);
   var h=document.createElement('h3');h.textContent=g.title||'Untitled';
   var d=document.createElement('p');d.textContent=g.description||'';
-  var m=document.createElement('div');m.className='meta';m.textContent=(g.category||'general')+' · Views: '+(g.view_count||0);
+  var m=document.createElement('div');m.className='meta';m.textContent=(g.category||'general')+' · Views: '+(g.view_count||0)+(g.multiplayer_enabled?' · Multiplayer':'');
   a.appendChild(h);a.appendChild(d);a.appendChild(m);return a;
 }
 function render(){

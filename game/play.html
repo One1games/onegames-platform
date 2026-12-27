@@ -15,6 +15,19 @@
 <p id="d-desc" style="color:var(--muted);line-height:1.55;margin:.8rem 0 1.2rem"></p>
 <button class="btn" id="playBtn" type="button" style="width:100%;min-height:56px;font-size:1.05rem">▶ Play Now</button>
 <p class="small" id="d-meta" style="margin-top:.8rem"></p>
+<div id="mp-block" style="display:none;margin-top:1.2rem;border-top:1px solid var(--line);padding-top:1rem">
+<h3 style="font-family:var(--font);letter-spacing:.1em;text-transform:uppercase">Multiplayer <span class="badge developer">Free Allowance</span></h3>
+<p class="small" id="mp-status" style="margin:.5rem 0">Free shared sessions: up to <span id="mp-max">8</span> players, auto-ends after 10 minutes idle (2 hours max). No billing — ever.</p>
+<div class="msg" id="mp-msg"></div>
+<div id="mp-sessions"><p class="small">Loading sessions…</p></div>
+<div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem">
+<button class="btn" id="mp-create" type="button">Create Session</button>
+<button class="btn btn-ghost" id="mp-refresh" type="button">Refresh</button>
+<button class="btn btn-danger" id="mp-end" type="button" style="display:none">End My Session</button>
+<button class="btn btn-ghost" id="mp-leave" type="button" style="display:none">Leave Session</button>
+</div>
+<p class="small" id="mp-presence" style="margin-top:.6rem"></p>
+</div>
 </div>
 </div></div>
 
@@ -28,6 +41,107 @@ const SB_KEY = 'sb_publishable_4VK-_NW-WwunhNJVsUVF4w_4BF77gFo';
 function makeSb(){var rem='1';try{rem=localStorage.getItem('onegames_remember')||'1';}catch(e){}var st=rem==='0'?window.sessionStorage:window.localStorage;return window.supabase.createClient(SB_URL,SB_KEY,{auth:{storage:st}});}
 var sb = makeSb();
 var currentGame = null;
+var me = null, mpChannel = null, mpHeartbeat = null, mpSession = null;
+function mpMsg(kind,text){var m=document.getElementById('mp-msg');if(!m)return;m.className='msg '+kind;m.textContent=text;}
+async function loadMpSessions(){
+  var box=document.getElementById('mp-sessions');
+  var res=await sb.from('game_sessions').select('*').eq('game_id',currentGame.game_id).eq('status','open').order('created_at',{ascending:false}).limit(10);
+  if(res.error){box.innerHTML='<div class="empty">'+res.error.message+'</div>';return;}
+  var cutoff=Date.now()-10*60*1000;
+  var rows=(res.data||[]).filter(function(s){return new Date(s.last_activity_at).getTime()>cutoff;});
+  var counts={};
+  if(rows.length){
+    var pr=await sb.from('session_players').select('session_id').in('session_id',rows.map(function(s){return s.id;}));
+    (pr.data||[]).forEach(function(r){counts[r.session_id]=(counts[r.session_id]||0)+1;});
+  }
+  var names={};
+  var hostIds=[...new Set(rows.map(function(s){return s.host_id;}))];
+  if(hostIds.length){
+    var hp=await sb.from('public_profiles').select('id,username').in('id',hostIds);
+    (hp.data||[]).forEach(function(p){names[p.id]=p.username;});
+  }
+  box.textContent='';
+  if(mpSession){var note=document.createElement('p');note.className='small';note.style.marginBottom='.6rem';note.textContent='You are connected to a session below. Press Play Now to start the game.';box.appendChild(note);}
+  if(!rows.length){box.innerHTML='<div class="empty">No open sessions yet. Create the first one — it is free.</div>';return;}
+  rows.forEach(function(s){
+    var row=document.createElement('div');row.className='list-row';
+    var left=document.createElement('div');left.style.flex='1';
+    var who=document.createElement('span');who.className='who';who.textContent='Session by @'+(names[s.host_id]||'player');
+    var meta=document.createElement('span');meta.className='meta';meta.style.marginLeft='1rem';
+    meta.textContent=(counts[s.id]||0)+'/'+s.max_players+' players';
+    left.appendChild(who);left.appendChild(meta);row.appendChild(left);
+    if(mpSession&&mpSession.id===s.id){
+      var b=document.createElement('span');b.className='badge published';b.textContent='You are in';row.appendChild(b);
+    }else if(!mpSession){
+      var j=document.createElement('button');j.className='btn btn-sm';j.textContent='Join';
+      j.addEventListener('click',function(){joinSession(s.id);});
+      row.appendChild(j);
+    }
+    box.appendChild(row);
+  });
+}
+async function attachSession(sessionRow){
+  mpSession=sessionRow;
+  mpChannel=sb.channel('game-session-'+sessionRow.id,{config:{presence:{key:me.id},broadcast:{ack:true,self:true}}});
+  mpChannel.on('presence',{event:'sync'},function(){
+    var st=mpChannel.presenceState();var n=0;Object.keys(st).forEach(function(k){n+=st[k].length;});
+    document.getElementById('mp-presence').textContent='In this session: '+n+' player'+(n===1?'':'s')+' connected now.';
+  });
+  mpChannel.on('broadcast',{event:'og-game'},function(p){
+    var f=document.getElementById('frame');
+    if(f&&f.contentWindow)f.contentWindow.postMessage({og:'broadcast',event:p.event,payload:p.payload},'*');
+  });
+  mpChannel.subscribe(async function(status){
+    if(status==='SUBSCRIBED'){try{await mpChannel.track({user_id:me.id,online_at:new Date().toISOString()});}catch(e){}}
+  });
+  var hb=async function(){try{await sb.rpc('touch_session',{p_session_id:sessionRow.id});}catch(e){}};
+  hb();mpHeartbeat=setInterval(hb,30000);
+  document.getElementById('mp-end').style.display=(sessionRow.host_id===me.id||currentGame.developer_id===me.id)?'':'none';
+  document.getElementById('mp-leave').style.display='';
+  document.getElementById('mp-create').style.display='none';
+  mpMsg('success','Connected to session '+sessionRow.id.slice(0,8)+'… — press Play Now. Your game can sync peers with the ONE GAMES relay (see Developer Hub).');
+  loadMpSessions();
+}
+async function joinSession(sid){
+  var ins=await sb.from('session_players').insert({session_id:sid,user_id:me.id});
+  if(ins.error){mpMsg('error',ins.error.message);return;}
+  var s=await sb.from('game_sessions').select('*').eq('id',sid).maybeSingle();
+  if(s.data)attachSession(s.data);else mpMsg('error','Session no longer available.');
+}
+async function createSession(){
+  var r=await sb.from('game_sessions').insert({game_id:currentGame.game_id,host_id:me.id,max_players:currentGame.max_players||8}).select('*').single();
+  if(r.error){mpMsg('error',r.error.message);return;}
+  joinSession(r.data.id);
+}
+async function detachSession(endIt){
+  if(mpHeartbeat){clearInterval(mpHeartbeat);mpHeartbeat=null;}
+  if(mpChannel){try{await sb.removeChannel(mpChannel);}catch(e){}mpChannel=null;}
+  if(mpSession){
+    if(endIt)await sb.from('game_sessions').update({status:'ended'}).eq('id',mpSession.id);
+    await sb.from('session_players').delete().eq('session_id',mpSession.id).eq('user_id',me.id);
+  }
+  mpSession=null;
+  document.getElementById('mp-presence').textContent='';
+  document.getElementById('mp-end').style.display='none';
+  document.getElementById('mp-leave').style.display='none';
+  document.getElementById('mp-create').style.display='';
+  mpMsg('success',endIt?'Session ended.':'You left the session.');
+  loadMpSessions();
+}
+window.addEventListener('message',async function(e){
+  /* Relay: sandboxed game iframe -> session channel. Only messages from the
+     game frame, only while connected, payload capped at 8KB. */
+  var f=document.getElementById('frame');
+  if(!f||e.source!==f.contentWindow||!mpChannel||!mpSession)return;
+  var d=e.data;
+  if(!d||d.og!=='broadcast'||typeof d.event!=='string')return;
+  var s='';try{s=JSON.stringify(d.payload||{});}catch(err){return;}
+  if(s.length>8000)return;
+  try{await mpChannel.send({type:'broadcast',event:'og-game',payload:{event:d.event.slice(0,64),payload:d.payload||{}}});}catch(err){}
+});
+window.addEventListener('beforeunload',function(){
+  if(mpSession&&me){sb.from('session_players').delete().eq('session_id',mpSession.id).eq('user_id',me.id).then(function(){},function(){});}
+});
 function showError(msg){
   document.getElementById('wrap').style.display='none';
   document.getElementById('detail').style.display='none';
@@ -67,6 +181,7 @@ async function load(){
   if(!id){showError('No game id provided.');return;}
   var u=await sb.auth.getUser();
   if(!u.data||!u.data.user){showLoginRequired();return;}
+  me=u.data.user;
   var game=null;
   var pub=await sb.from('public_games').select('*').eq('game_id',id).maybeSingle();
   if(pub.data) game=pub.data;
@@ -88,6 +203,15 @@ async function load(){
   document.getElementById('wrap').style.display='none';
   document.getElementById('detail').style.display='block';
   document.getElementById('playBtn').addEventListener('click',startGame);
+  if(game.multiplayer_enabled){
+    document.getElementById('mp-block').style.display='block';
+    document.getElementById('mp-max').textContent=game.max_players||8;
+    document.getElementById('mp-create').addEventListener('click',createSession);
+    document.getElementById('mp-refresh').addEventListener('click',loadMpSessions);
+    document.getElementById('mp-end').addEventListener('click',function(){detachSession(true);});
+    document.getElementById('mp-leave').addEventListener('click',function(){detachSession(false);});
+    loadMpSessions();
+  }
 }
 load();
 setTimeout(function(){var t=document.getElementById('gtitle');if(t&&t.textContent==='Loading...')showError('Timed out waiting for the game.');},15000);

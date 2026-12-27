@@ -36,6 +36,33 @@
 <div class="section-head"><h2>Drafts &amp; Upload History</h2></div>
 <div id="draft-list"><p class="small">Loading…</p></div>
 </section>
+
+<section class="section" style="padding-top:0">
+<div class="section-head"><h2>Multiplayer / Hosting</h2><span class="badge developer">Free Developer Allowance</span></div>
+<div class="card">
+<p class="small">Every developer gets the same free allowance — no billing, no paid plans, no upgrades. Sessions run on ONE GAMES’ shared free infrastructure: players connect through a hosted realtime relay and session capacity/timeouts are enforced server-side. This is shared session hosting, not a dedicated per-game server process.</p>
+<div class="stat-grid" style="grid-template-columns:repeat(3,1fr);margin-top:1rem">
+<div class="stat"><b id="mp-hosted">–</b><span>Your active sessions</span></div>
+<div class="stat"><b id="mp-enabled">–</b><span>Games w/ multiplayer</span></div>
+<div class="stat"><b id="mp-players">–</b><span>Players in sessions</span></div>
+</div>
+<ul class="small" style="margin:1rem 0 0 1.2rem;line-height:1.7">
+<li>Per game: up to <strong>8 players</strong> per session (set 2–8 per game on its row below)</li>
+<li>You can host up to <strong>3 active sessions</strong> at once; each player can join up to <strong>5</strong> at once</li>
+<li>Sessions auto-end after <strong>10 minutes idle</strong> or <strong>2 hours</strong> maximum</li>
+<li>Platform safety cap: <strong>20 active sessions</strong> — new sessions pause safely if it is reached; nothing is ever billed</li>
+<li>Storage: <strong>5 MB per game file</strong> (existing platform limit)</li>
+</ul>
+<p class="small" style="margin-top:1rem">Enable multiplayer on a game row, then players create/join sessions from that game’s Play page lobby — presence, capacity and timeouts are enforced on the server. Games run sandboxed without login credentials, so sync gameplay through the player relay: your game posts messages to the player page, which forwards them to other players in the same session (and back into your game):</p>
+<pre class="small" style="margin-top:.6rem;padding:.8rem;border:1px solid var(--line);border-radius:14px;overflow-x:auto;background:rgba(255,255,255,.04)">window.addEventListener('message', function(e) {
+  if (e.data &amp;&amp; e.data.og === 'broadcast') onPeer(e.data.event, e.data.payload);
+});
+function ogSend(event, payload) { parent.postMessage({ og: 'broadcast', event: event, payload: payload }, '*'); }</pre>
+<p class="small" style="margin-top:.6rem">Relay payloads are capped at 8 KB and are <strong>not server-validated</strong> — treat peer messages as untrusted input and validate anything that matters in your game code.</p>
+</div>
+<div class="section-head" style="margin-top:1.4rem"><h2>Active Sessions — Your Games</h2></div>
+<div id="mp-sessions"><p class="small">Loading sessions…</p></div>
+</section>
 </main>
 <footer>ONE GAMES — Break Out Of Your Imagination<br><a href="/onegames-platform/legal/terms.html">Terms</a> · <a href="/onegames-platform/legal/privacy.html">Privacy</a></footer>
 
@@ -67,10 +94,17 @@ function gameRow(g){
   var left=document.createElement('div');left.style.flex='1';left.style.minWidth='200px';
   var h=document.createElement('div');h.className='who';h.textContent=g.title||'Untitled';
   var meta=document.createElement('div');meta.className='meta';
-  meta.textContent=(g.category||'general')+' · views '+(g.view_count||0)+' · '+new Date(g.created_at).toLocaleDateString();
+  meta.textContent=(g.category||'general')+' · views '+(g.view_count||0)+' · '+new Date(g.created_at).toLocaleDateString()
+    +' · multiplayer '+(g.multiplayer_enabled?('ON (max '+(g.max_players||8)+')'):'OFF');
   left.appendChild(h);left.appendChild(meta);row.appendChild(left);
   var badge=document.createElement('span');badge.className='badge '+g.status;badge.textContent=g.status;row.appendChild(badge);
   var acts=document.createElement('div');acts.className='actions';
+  acts.appendChild(mkBtn(g.multiplayer_enabled?'Multiplayer: ON':'Enable Multiplayer', g.multiplayer_enabled?'btn-ghost':'', function(){setMp(g.game_id, !g.multiplayer_enabled, null);}));
+  var sel=document.createElement('select');sel.setAttribute('aria-label','Max players per session');
+  sel.style.cssText='flex:0 0 auto;width:auto;padding:.42rem .5rem;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;color:var(--ink)';
+  [2,4,6,8].forEach(function(n){var o=document.createElement('option');o.value=String(n);o.textContent=n+' players';if((g.max_players||8)===n)o.selected=true;sel.appendChild(o);});
+  sel.addEventListener('change',function(){setMp(g.game_id, !!g.multiplayer_enabled, parseInt(sel.value,10));});
+  acts.appendChild(sel);
   if(g.status==='published'){
     acts.appendChild(mkBtn('Unpublish','btn-danger',function(){setStatus(g.game_id,'draft');}));
     var play=document.createElement('a');play.className='btn btn-sm';play.href='/onegames-platform/game/play.html?id='+encodeURIComponent(g.game_id);play.textContent='Play';acts.appendChild(play);
@@ -79,6 +113,48 @@ function gameRow(g){
   }
   acts.appendChild(mkBtn('Delete','btn-danger',function(){delGame(g);}));
   row.appendChild(acts);return row;
+}
+async function setMp(gameId,enabled,maxp){
+  var upd={multiplayer_enabled:enabled};
+  if(maxp) upd.max_players=maxp;
+  var r=await sb.from('games').update(upd).eq('game_id',gameId);
+  if(r.error){showMsg('error',r.error.message);return;}
+  showMsg('success',enabled?'Multiplayer enabled — players can create sessions from the Play page lobby.':'Multiplayer disabled for this game.');init();
+}
+async function endSession(sid){
+  var r=await sb.from('game_sessions').update({status:'ended'}).eq('id',sid);
+  if(r.error){showMsg('error',r.error.message);return;}
+  showMsg('success','Session ended.');init();
+}
+async function loadMpSessions(userId){
+  var box=document.getElementById('mp-sessions');
+  var res=await sb.from('game_sessions').select('*').eq('developer_id',userId).order('created_at',{ascending:false}).limit(30);
+  if(res.error){box.textContent='';var p=document.createElement('p');p.className='small';p.textContent='Could not load sessions: '+res.error.message;box.appendChild(p);return;}
+  var cutoff=Date.now()-10*60*1000;
+  var rows=(res.data||[]).filter(function(s){return s.status==='open' && new Date(s.last_activity_at).getTime()>cutoff;});
+  var ids=rows.map(function(s){return s.id;});
+  var counts={};
+  if(ids.length){
+    var pr=await sb.from('session_players').select('session_id,user_id,last_seen_at').in('session_id',ids);
+    (pr.data||[]).forEach(function(rw){ if(new Date(rw.last_seen_at).getTime()>cutoff) counts[rw.session_id]=(counts[rw.session_id]||0)+1; });
+  }
+  document.getElementById('mp-hosted').textContent=rows.filter(function(s){return s.host_id===userId;}).length;
+  document.getElementById('mp-enabled').textContent=myGames.filter(function(g){return g.multiplayer_enabled;}).length;
+  document.getElementById('mp-players').textContent=Object.keys(counts).reduce(function(a,k){return a+counts[k];},0);
+  box.textContent='';
+  if(!rows.length){box.innerHTML='<div class="empty">No active sessions on your games right now. Sessions appear here when players create them from a game’s Play page.</div>';return;}
+  var titleById={};myGames.forEach(function(g){titleById[g.game_id]=g.title;});
+  rows.forEach(function(s){
+    var row=document.createElement('div');row.className='list-row';
+    var left=document.createElement('div');left.style.flex='1';left.style.minWidth='200px';
+    var h=document.createElement('div');h.className='who';h.textContent=titleById[s.game_id]||'Game';
+    var meta=document.createElement('div');meta.className='meta';
+    meta.textContent=(counts[s.id]||0)+'/'+s.max_players+' players · started '+new Date(s.created_at).toLocaleTimeString()+' · active '+new Date(s.last_activity_at).toLocaleTimeString();
+    left.appendChild(h);left.appendChild(meta);row.appendChild(left);
+    var acts=document.createElement('div');acts.className='actions';
+    acts.appendChild(mkBtn('End Session','btn-danger',function(){endSession(s.id);}));
+    row.appendChild(acts);box.appendChild(row);
+  });
 }
 async function setStatus(gameId,status){
   var r=await sb.from('games').update({status:status}).eq('game_id',gameId);
@@ -106,6 +182,7 @@ async function init(){
     document.getElementById('pub-list').appendChild(p);
     var a=document.createElement('a');a.className='btn';a.href='/onegames-platform/profile.html';a.textContent='Go to Profile';a.style.marginTop='1rem';document.getElementById('pub-list').appendChild(a);
     document.getElementById('draft-list').textContent='';
+    document.getElementById('mp-sessions').innerHTML='<div class="empty">Multiplayer hosting is for Developer accounts. Upgrade from your Profile to enable it on your games.</div>';
     return;
   }
   document.getElementById('who').textContent='Signed in as @'+prof.username+' · '+user.email;
@@ -124,6 +201,7 @@ async function init(){
   pub.forEach(function(g){listEl.appendChild(gameRow(g));});
   if(!draft.length) draftEl.innerHTML='<div class="empty">No drafts. Upload something new.</div>';
   draft.forEach(function(g){draftEl.appendChild(gameRow(g));});
+  loadMpSessions(user.id);
 }
 init();
 </script>

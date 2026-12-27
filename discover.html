@@ -12,7 +12,7 @@
 <a href="/onegames-platform/friends.html">Friends</a>
 <a href="/onegames-platform/dev/hub.html">Developer Hub</a>
 <a href="/onegames-platform/profile.html">Profile</a>
-</nav></div></header>
+</nav><form class="topsearch" action="/onegames-platform/discover.html" method="get"><input type="search" name="q" placeholder="Search games…" aria-label="Search games"><button class="btn btn-sm" type="submit">Search</button></form></div></header>
 
 <main class="wrap">
 <h1 class="page">Discover <span class="blue">Games</span></h1>
@@ -80,9 +80,11 @@ async function load(){
   });
   render();
 }
+var _q0=new URLSearchParams(location.search).get('q');if(_q0)document.getElementById('q').value=_q0;
 document.getElementById('q').addEventListener('input',render);
 document.getElementById('sort').addEventListener('change',render);
 load();
 setTimeout(function(){var g=document.getElementById('grid');if(g.getAttribute('aria-busy')==='true'){g.innerHTML='';var d=document.createElement('div');d.className='empty';d.textContent='Loading is taking long. Check your connection and reload.';g.appendChild(d);}},12000);
 </script>
+<nav class="bottomnav" aria-label="Primary"><a href="/onegames-platform/"><span class="ic">⌂</span><span>Home</span></a><a href="/onegames-platform/discover.html" class="active"><span class="ic">◎</span><span>Discover</span></a><a href="/onegames-platform/friends.html"><span class="ic">☺</span><span>Friends</span></a><a href="/onegames-platform/dev/hub.html"><span class="ic">⚒</span><span>Hub</span></a><a href="/onegames-platform/profile.html"><span class="ic">◉</span><span>Profile</span></a></nav>
 </body></html>

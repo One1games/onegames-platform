@@ -12,7 +12,7 @@
 <a href="/onegames-platform/friends.html">Friends</a>
 <a href="/onegames-platform/dev/hub.html">Developer Hub</a>
 <a class="active" href="/onegames-platform/profile.html">Profile</a>
-</nav></div></header>
+</nav><form class="topsearch" action="/onegames-platform/discover.html" method="get"><input type="search" name="q" placeholder="Search games…" aria-label="Search games"><button class="btn btn-sm" type="submit">Search</button></form></div></header>
 
 <main class="wrap narrow">
 <h1 class="page">My <span class="blue">Profile</span></h1>
@@ -20,10 +20,13 @@
 
 <div class="card">
 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem">
+<div style="display:flex;gap:1rem;align-items:center">
+<div class="avatar-circle" id="avatar" style="width:60px;height:60px;font-size:1.6rem">?</div>
 <div>
 <div class="small">EMAIL</div>
 <div id="email" style="font-weight:700">…</div>
 <div class="small" id="member-since" style="margin-top:.3rem"></div>
+</div>
 </div>
 <span class="badge player" id="type-badge">…</span>
 </div>
@@ -77,7 +80,7 @@ async function init(){
   var user=u.data.user;
   var prof;
   try{prof=await ensureProfile(user);}catch(e){showMsg('error','Profile error: '+e.message);return;}
-  document.getElementById('email').textContent=user.email;
+  document.getElementById('email').textContent=user.email;var av=document.getElementById('avatar');if(av)av.textContent=((prof.username||user.email||'?').charAt(0).toUpperCase());
   document.getElementById('username').value=prof.username||'';
   document.getElementById('verified').textContent=user.email_confirmed_at?'Yes':'No';
   if(prof.created_at) document.getElementById('member-since').textContent='Member since '+new Date(prof.created_at).toLocaleDateString();
@@ -115,4 +118,5 @@ async function init(){
 }
 init();
 </script>
+<nav class="bottomnav" aria-label="Primary"><a href="/onegames-platform/"><span class="ic">⌂</span><span>Home</span></a><a href="/onegames-platform/discover.html"><span class="ic">◎</span><span>Discover</span></a><a href="/onegames-platform/friends.html"><span class="ic">☺</span><span>Friends</span></a><a href="/onegames-platform/dev/hub.html"><span class="ic">⚒</span><span>Hub</span></a><a href="/onegames-platform/profile.html" class="active"><span class="ic">◉</span><span>Profile</span></a></nav>
 </body></html>

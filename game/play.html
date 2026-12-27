@@ -4,72 +4,90 @@
 <link rel="stylesheet" href="/onegames-platform/assets/og.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
 <body>
-<header class="site"><div class="hc"><a class="brand" href="/onegames-platform/">ONE<span class="bolt">⚡</span>GAMES<small>BREAK OUT OF YOUR IMAGINATION</small></a><nav class="main"><a href="/onegames-platform/" class="active">Home</a><a href="/onegames-platform/discover.html">Discover</a><a href="/onegames-platform/friends.html">Friends</a><a href="/onegames-platform/dev/hub.html">Developer Hub</a><a href="/onegames-platform/profile.html">Profile</a></nav></div></header>
-
 <div class="player-bar"><a href="/onegames-platform/" style="color:var(--accent);text-decoration:none;font-family:var(--font);font-weight:800;letter-spacing:.12em">&larr; ONE GAMES</a><span id="gtitle">Loading...</span></div>
+
+<div id="detail" style="display:none">
+<div class="wrap">
+<div class="cover-panel">
+<div class="boltmark">⚡</div>
+<h1 id="d-title">Game</h1>
+<p class="small" id="d-dev" style="margin:.4rem 0"></p>
+<p id="d-desc" style="color:var(--muted);line-height:1.55;margin:.8rem 0 1.2rem"></p>
+<button class="btn" id="playBtn" type="button" style="width:100%;min-height:56px;font-size:1.05rem">▶ Play Now</button>
+<p class="small" id="d-meta" style="margin-top:.8rem"></p>
+</div>
+</div></div>
+
 <div id="wrap"><div style="padding:3rem;text-align:center;color:var(--accent)" id="loading">Loading game...</div>
 <iframe id="frame" sandbox="allow-scripts allow-modals allow-pointer-lock" style="display:none;width:100%;height:calc(100vh - 52px);border:none;background:#000"></iframe></div>
 <div id="err" style="display:none;padding:3rem;text-align:center"></div>
-<script>
 
+<script>
 const SB_URL = 'https://coyzukmbqfcsehqqbqyh.supabase.co';
 const SB_KEY = 'sb_publishable_4VK-_NW-WwunhNJVsUVF4w_4BF77gFo';
 function makeSb(){var rem='1';try{rem=localStorage.getItem('onegames_remember')||'1';}catch(e){}var st=rem==='0'?window.sessionStorage:window.localStorage;return window.supabase.createClient(SB_URL,SB_KEY,{auth:{storage:st}});}
 var sb = makeSb();
-function showMsg(kind,text){var m=document.getElementById('msg');if(!m)return;m.className='msg '+kind;m.textContent=text;}
-function showVMsg(kind,text){var m=document.getElementById('vmsg');if(!m)return;m.className='msg '+kind;m.textContent=text;}
-function pwdScore(pw){var s=0;if(pw.length>=8)s++;if(/[a-z]/.test(pw))s++;if(/[A-Z]/.test(pw))s++;if(/[0-9]/.test(pw))s++;if(/[^A-Za-z0-9]/.test(pw))s++;return s;}
-function pwdOk(pw){return pw.length>=8&&pwdScore(pw)>=3;}
-function strengthText(pw){var s=pwdScore(pw);return pw.length===0?'':(s<=2?'Weak':(s===3?'Fair':(s===4?'Good':'Strong')));}
-async function ensureProfile(user){
-  var meta=user.user_metadata||{};
-  var ex=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();
-  if(ex.data) return ex.data;
-  var uname=meta.username||(user.email?user.email.split('@')[0]:'developer');
-  var atype=meta.account_type||(meta.username?'developer':'player');
-  var ins=await sb.from('profiles').insert({id:user.id,username:uname,email:user.email,account_type:atype});
-  if(ins.error){
-    var alt=uname+'-'+user.id.slice(0,4);
-    var ins2=await sb.from('profiles').insert({id:user.id,username:alt,email:user.email,account_type:atype});
-    if(ins2.error) throw ins2.error;
-    return {id:user.id,username:alt,email:user.email,account_type:atype,is_active:true};
-  }
-  return {id:user.id,username:uname,email:user.email,account_type:atype,is_active:true};
+var currentGame = null;
+function showError(msg){
+  document.getElementById('wrap').style.display='none';
+  document.getElementById('detail').style.display='none';
+  var e=document.getElementById('err');e.style.display='block';
+  var h=document.createElement('h2');h.style.color='var(--accent)';h.textContent='Game could not be loaded';
+  var p=document.createElement('p');p.textContent=msg;
+  e.textContent='';e.appendChild(h);e.appendChild(p);
 }
-
-function showError(msg){document.getElementById('wrap').style.display='none';var e=document.getElementById('err');e.style.display='block';var h=document.createElement('h2');h.style.color='var(--accent)';h.textContent='Game could not be loaded';var p=document.createElement('p');p.textContent=msg;e.textContent='';e.appendChild(h);e.appendChild(p);}
+function showLoginRequired(){
+  document.getElementById('wrap').style.display='none';
+  var e=document.getElementById('err');e.style.display='block';
+  var h=document.createElement('h2');h.style.color='var(--accent)';h.textContent='Login required to play';
+  var p=document.createElement('p');p.textContent='ONE GAMES games are for signed-in players. Log in (or create a free player account) to play.';
+  var a=document.createElement('a');a.className='btn';a.href='/onegames-platform/dev/login.html';a.textContent='Login to Play';a.style.display='inline-block';a.style.marginTop='1rem';
+  e.textContent='';e.appendChild(h);e.appendChild(p);e.appendChild(a);
+  document.getElementById('gtitle').textContent='Login required';
+}
+async function startGame(){
+  var game=currentGame; if(!game) return;
+  var btn=document.getElementById('playBtn');btn.disabled=true;btn.textContent='Loading game…';
+  try{
+    var dl=await sb.storage.from('game-files').download(game.storage_path);
+    if(dl.error) throw dl.error;
+    var text=await dl.data.text();
+    document.getElementById('detail').style.display='none';
+    document.getElementById('wrap').style.display='block';
+    document.getElementById('loading').style.display='none';
+    var frame=document.getElementById('frame');
+    frame.style.display='block';
+    frame.removeAttribute('src');
+    frame.srcdoc=text;
+    sb.rpc('increment_view',{p_game_id:game.game_id}).then(function(){},function(){});
+  }catch(err){showError('Failed to download game file: '+err.message);}
+}
 async function load(){
   var id=new URLSearchParams(location.search).get('id');
   if(!id){showError('No game id provided.');return;}
   var u=await sb.auth.getUser();
-  if(!u.data||!u.data.user){
-    document.getElementById('wrap').style.display='none';
-    var e=document.getElementById('err');e.style.display='block';
-    var h=document.createElement('h2');h.style.color='var(--accent)';h.textContent='Login required to play';
-    var p=document.createElement('p');p.textContent='ONE GAMES games are for signed-in players. Log in (or create a free player account) to play.';
-    var a=document.createElement('a');a.className='btn';a.href='/onegames-platform/dev/login.html';a.textContent='Login to Play';a.style.display='inline-block';a.style.marginTop='1rem';
-    e.textContent='';e.appendChild(h);e.appendChild(p);e.appendChild(a);
-    document.getElementById('gtitle').textContent='Login required';
-    return;
-  }
+  if(!u.data||!u.data.user){showLoginRequired();return;}
   var game=null;
   var pub=await sb.from('public_games').select('*').eq('game_id',id).maybeSingle();
   if(pub.data) game=pub.data;
   if(!game){var own=await sb.from('games').select('*').eq('game_id',id).maybeSingle();if(own.data)game=own.data;}
   if(!game){showError('Game not found or not published.');return;}
+  currentGame=game;
   document.getElementById('gtitle').textContent=game.title;
   document.title='ONE GAMES - '+game.title;
-  try{
-    var dl=await sb.storage.from('game-files').download(game.storage_path);
-    if(dl.error) throw dl.error;
-    var text=await dl.data.text();
-    var frame=document.getElementById('frame');
-    document.getElementById('loading').style.display='none';
-    frame.style.display='block';
-    frame.removeAttribute('src');
-    frame.srcdoc=text;
-    sb.rpc('increment_view',{p_game_id:id}).then(function(){},function(){});
-  }catch(err){showError('Failed to download game file: '+err.message);}
+  document.getElementById('d-title').textContent=game.title;
+  document.getElementById('d-desc').textContent=game.description||'';
+  document.getElementById('d-meta').textContent=(game.category||'general')+' · Views: '+(game.view_count||0);
+  var devEl=document.getElementById('d-dev');
+  devEl.textContent='by Independent Developer';
+  if(game.developer_id){
+    sb.from('public_profiles').select('username').eq('id',game.developer_id).maybeSingle().then(function(r){
+      if(r.data&&r.data.username) devEl.textContent='by @'+r.data.username;
+    });
+  }
+  document.getElementById('wrap').style.display='none';
+  document.getElementById('detail').style.display='block';
+  document.getElementById('playBtn').addEventListener('click',startGame);
 }
 load();
 setTimeout(function(){var t=document.getElementById('gtitle');if(t&&t.textContent==='Loading...')showError('Timed out waiting for the game.');},15000);

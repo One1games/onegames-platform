@@ -12,7 +12,7 @@
 <a href="/onegames-platform/friends.html">Friends</a>
 <a href="/onegames-platform/dev/hub.html">Developer Hub</a>
 <a href="/onegames-platform/profile.html">Profile</a>
-</nav></div></header>
+</nav><form class="topsearch" action="/onegames-platform/discover.html" method="get"><input type="search" name="q" placeholder="Search games…" aria-label="Search games"><button class="btn btn-sm" type="submit">Search</button></form></div></header>
 
 <section class="hero"><div class="wrap">
 <div class="kicker">Independent Game Platform</div>
@@ -26,7 +26,7 @@
 <main class="wrap">
 <section class="section">
 <div class="section-head"><h2>Featured Games</h2><a href="/onegames-platform/discover.html">View all →</a></div>
-<div class="game-grid" id="featured-grid" aria-busy="true">
+<div class="game-grid hrow" id="featured-grid" aria-busy="true">
 <div class="skl"><div class="bar med"></div><div class="bar"></div><div class="bar short"></div></div>
 <div class="skl"><div class="bar med"></div><div class="bar"></div><div class="bar short"></div></div>
 <div class="skl"><div class="bar med"></div><div class="bar"></div><div class="bar short"></div></div>
@@ -34,13 +34,13 @@
 
 <section class="section" style="padding-top:0">
 <div class="section-head"><h2>Trending Now</h2><span class="small">Ranked by real plays</span></div>
-<div class="game-grid" id="trending-grid" aria-busy="true">
+<div class="game-grid hrow" id="trending-grid" aria-busy="true">
 <div class="skl"><div class="bar med"></div><div class="bar"></div><div class="bar short"></div></div>
 </div></section>
 
 <section class="section" style="padding-top:0">
 <div class="section-head"><h2>Recently Added</h2></div>
-<div class="game-grid" id="recent-grid" aria-busy="true">
+<div class="game-grid hrow" id="recent-grid" aria-busy="true">
 <div class="skl"><div class="bar med"></div><div class="bar"></div><div class="bar short"></div></div>
 </div></section>
 
@@ -109,4 +109,5 @@ async function load(){
 load();
 setTimeout(function(){['featured-grid'].forEach(function(id){var g=document.getElementById(id);if(g&&g.getAttribute('aria-busy')==='true'){g.innerHTML='';var d=document.createElement('div');d.className='empty';d.textContent='Loading is taking long. Check your connection and reload.';g.appendChild(d);}});},12000);
 </script>
+<nav class="bottomnav" aria-label="Primary"><a href="/onegames-platform/" class="active"><span class="ic">⌂</span><span>Home</span></a><a href="/onegames-platform/discover.html"><span class="ic">◎</span><span>Discover</span></a><a href="/onegames-platform/friends.html"><span class="ic">☺</span><span>Friends</span></a><a href="/onegames-platform/dev/hub.html"><span class="ic">⚒</span><span>Hub</span></a><a href="/onegames-platform/profile.html"><span class="ic">◉</span><span>Profile</span></a></nav>
 </body></html>
